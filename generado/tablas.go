@@ -4,8 +4,8 @@ package generado
 
 import "encoding/json"
 
-const Version = "0.6.0"
-const APIVersion = "2026-11-18"
+const Version = "0.7.0"
+const APIVersion = "2026-11-28"
 
 // Operacion describe una operación de la API. Reintento: "seguro" (GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez) o "solo_429".
 type Operacion struct {
