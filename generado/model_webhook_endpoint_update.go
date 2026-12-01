@@ -24,7 +24,7 @@ type WebhookEndpointUpdate struct {
 	Description NullableString `json:"description,omitempty"`
 	// Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `numbering.low`, `numbering.expiring`, `dian_sync.completed`, `dian_sync.failed`, `numbering_range.exhausted`. `webhook.test` no se suscribe.
 	Events []string `json:"events,omitempty"`
-	// Solo con `events: [\"*\"]` (si no, 422 en `/follow_latest_catalog`): el endpoint sigue el catálogo más nuevo. Cambiar a una lista explícita lo apaga.
+	// Opcional. Con `events: [\"*\"]` vale true por defecto: el endpoint recibe todos los tipos, también los que se agreguen. `false` lo deja en el catálogo vigente. Solo con `[\"*\"]` (si no, 422 en `/follow_latest_catalog`).
 	FollowLatestCatalog *bool `json:"follow_latest_catalog,omitempty"`
 	// enabled reactiva (también uno desactivado por Trevol) y pone en cero el contador de fallos.
 	Status *string `json:"status,omitempty"`

@@ -37,7 +37,7 @@ func (r ApiCorrectEquivalentDocumentAdjustmentRequest) EquivalentDocumentAdjustm
 	return r
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiCorrectEquivalentDocumentAdjustmentRequest) IdempotencyKey(idempotencyKey string) ApiCorrectEquivalentDocumentAdjustmentRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -52,7 +52,7 @@ CorrectEquivalentDocumentAdjustment Corregir una nota de ajuste del documento eq
 
 Corrige una nota de ajuste rechazada con el **mismo número** y la vuelve a enviar.
 
-Solo si el documento está `rejected`, `error` o `pending`. Uno `accepted` no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es `409 invalid_state`: espera el resultado. El `external_id` y la numeración no se cambian. Pide `Idempotency-Key`.
+Solo si el documento está `rejected`, `error` o `pending`. Uno `accepted` no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es `409 invalid_state`: espera el resultado. El `external_id` y la numeración no se cambian. `Idempotency-Key` opcional.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
@@ -192,7 +192,7 @@ func (r ApiCreateEquivalentDocumentAdjustmentRequest) EquivalentDocumentAdjustme
 	return r
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiCreateEquivalentDocumentAdjustmentRequest) IdempotencyKey(idempotencyKey string) ApiCreateEquivalentDocumentAdjustmentRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -207,7 +207,7 @@ CreateEquivalentDocumentAdjustment Emitir una nota de ajuste del documento equiv
 
 Genera la **nota de ajuste de un documento equivalente**: crédito (94) o débito (93) según `note_type`. El documento que ajusta es de Trevol (`equivalent_document.id`) o de otra plataforma. `concept` 1 a 5 (el 2 anula y lleva exactamente los valores del documento). Sin `customer` toma el del documento; en juegos el adquirente es la DIAN. Se expide como el documento: PDF, ZIP y correo.
 
-**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. Pide `Idempotency-Key`: repetir la misma devuelve lo mismo sin enviar nada.
+**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateEquivalentDocumentAdjustmentRequest
@@ -1450,7 +1450,7 @@ type ApiSendEquivalentDocumentAdjustmentEmailRequest struct {
 	emailResendRequest *EmailResendRequest
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiSendEquivalentDocumentAdjustmentEmailRequest) IdempotencyKey(idempotencyKey string) ApiSendEquivalentDocumentAdjustmentEmailRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -1472,7 +1472,7 @@ Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y e
 
 Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: "email_resend"` y `Retry-After` hasta la medianoche (hora de Colombia).
 
-`Idempotency-Key` obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.
+Con `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id

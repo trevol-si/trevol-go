@@ -54,6 +54,8 @@ type ItemInput struct {
 	Notary *ItemNotary `json:"notary,omitempty"`
 	// Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas.
 	Properties []ItemProperty `json:"properties,omitempty"`
+	// Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+	Vat *string `json:"vat,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -748,6 +750,38 @@ func (o *ItemInput) SetProperties(v []ItemProperty) {
 	o.Properties = v
 }
 
+// GetVat returns the Vat field value if set, zero value otherwise.
+func (o *ItemInput) GetVat() string {
+	if o == nil || IsNil(o.Vat) {
+		var ret string
+		return ret
+	}
+	return *o.Vat
+}
+
+// GetVatOk returns a tuple with the Vat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ItemInput) GetVatOk() (*string, bool) {
+	if o == nil || IsNil(o.Vat) {
+		return nil, false
+	}
+	return o.Vat, true
+}
+
+// HasVat returns a boolean if a field has been set.
+func (o *ItemInput) HasVat() bool {
+	if o != nil && !IsNil(o.Vat) {
+		return true
+	}
+
+	return false
+}
+
+// SetVat gets a reference to the given string and assigns it to the Vat field.
+func (o *ItemInput) SetVat(v string) {
+	o.Vat = &v
+}
+
 func (o ItemInput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -821,6 +855,9 @@ func (o ItemInput) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Properties) {
 		toSerialize["properties"] = o.Properties
 	}
+	if !IsNil(o.Vat) {
+		toSerialize["vat"] = o.Vat
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -864,6 +901,7 @@ func (o *ItemInput) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "consignment")
 		delete(additionalProperties, "notary")
 		delete(additionalProperties, "properties")
+		delete(additionalProperties, "vat")
 		o.AdditionalProperties = additionalProperties
 	}
 

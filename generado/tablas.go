@@ -4,7 +4,7 @@ package generado
 
 import "encoding/json"
 
-const Version = "0.7.0"
+const Version = "0.8.0"
 const APIVersion = "2026-11-28"
 
 // Operacion describe una operación de la API. Reintento: "seguro" (GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez) o "solo_429".
@@ -22,9 +22,13 @@ type Operacion struct {
 }
 
 var Operaciones = []Operacion{
+	{"acceptDianDocument", "POST", "/dian_documents/{id}/accept", "DianDocuments", true, "seguro", "", "api_o_administracion"},
+	{"acknowledgeDianDocument", "POST", "/dian_documents/{id}/acknowledge", "DianDocuments", true, "seguro", "", "api_o_administracion"},
 	{"archivePdfDesign", "POST", "/pdf_designs/{id}/archive", "PdfDesigns", false, "solo_429", "", "api_o_administracion"},
 	{"associateNumberingRange", "POST", "/numbering_ranges/{id}/associate", "NumberingRanges", true, "seguro", "", "api_o_administracion"},
 	{"cancelNumberingRequest", "POST", "/numbering_requests/{id}/cancel", "NumberingRequests", false, "solo_429", "", "api_o_administracion"},
+	{"claimDianDocument", "POST", "/dian_documents/{id}/claim", "DianDocuments", true, "seguro", "", "api_o_administracion"},
+	{"confirmDianDocumentReceipt", "POST", "/dian_documents/{id}/confirm_receipt", "DianDocuments", true, "seguro", "", "api_o_administracion"},
 	{"correctCreditNote", "PUT", "/credit_notes/{id}", "CreditNotes", true, "seguro", "", "api_o_administracion"},
 	{"correctDebitNote", "PUT", "/debit_notes/{id}", "DebitNotes", true, "seguro", "", "api_o_administracion"},
 	{"correctEquivalentDocument", "PUT", "/equivalent_documents/{id}", "EquivalentDocuments", true, "seguro", "", "api_o_administracion"},
@@ -45,6 +49,8 @@ var Operaciones = []Operacion{
 	{"createEquivalentDocumentAdjustment", "POST", "/equivalent_document_adjustments", "EquivalentDocumentAdjustments", true, "seguro", "", "api_o_administracion"},
 	{"createInvoice", "POST", "/invoices", "Invoices", true, "seguro", "", "api_o_administracion"},
 	{"createInvoiceBatch", "POST", "/invoice_batches", "InvoiceBatches", true, "seguro", "", "api_o_administracion"},
+	{"createInvoiceCreditNote", "POST", "/invoices/{id}/credit_notes", "Invoices", true, "seguro", "", "api_o_administracion"},
+	{"createInvoiceTacitAcceptance", "POST", "/invoices/{id}/tacit_acceptance", "Invoices", true, "seguro", "", "api_o_administracion"},
 	{"createNumberingRequest", "POST", "/numbering_requests", "NumberingRequests", true, "seguro", "", "api_o_administracion"},
 	{"createPaperNumberingRange", "POST", "/paper_numbering_ranges", "PaperNumberingRanges", true, "seguro", "", "api_o_administracion"},
 	{"createPayroll", "POST", "/payrolls", "Payrolls", true, "seguro", "", "api_o_administracion"},
@@ -202,6 +208,7 @@ var Operaciones = []Operacion{
 	{"updatePdfSettings", "PATCH", "/company/pdf_settings", "CompanySettings", false, "seguro", "", "api_o_administracion"},
 	{"updateProduct", "PATCH", "/products/{id}", "Products", false, "seguro", "", "api_o_administracion"},
 	{"updateWebhookEndpoint", "PATCH", "/webhook_endpoints/{id}", "WebhookEndpoints", false, "seguro", "", "api_o_administracion"},
+	{"voidInvoice", "POST", "/invoices/{id}/void", "Invoices", true, "seguro", "", "api_o_administracion"},
 }
 
 // Etiquetas es el nombre de cada etiqueta del SDK (un campo del cliente por etiqueta: InvoicesAPI, CreditNotesAPI…).

@@ -37,7 +37,7 @@ type NoteInput struct {
 	Withholdings []Withholding `json:"withholdings,omitempty"`
 	// true = redondeo al peso; o un valor entre -2.00 y 2.00. (Un booleano o un decimal con punto.)
 	Rounding interface{} `json:"rounding,omitempty"`
-	// Concepto de corrección: NC 1–6, ND 1–4.
+	// Concepto de corrección: NC 1–6, ND 1–4. En la nota crédito también su nombre: `return` (1), `void` (2), `discount` (3), `price_adjustment` (4), `early_payment_discount` (5), `volume_discount` (6); en la débito: `interest` (1), `expenses` (2), `value_change` (3), `other` (4).
 	Concept string `json:"concept"`
 	Description *string `json:"description,omitempty"`
 	Invoice *InvoiceReference `json:"invoice,omitempty"`

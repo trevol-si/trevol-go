@@ -37,7 +37,7 @@ func (r ApiCorrectDebitNoteRequest) NoteInput(noteInput NoteInput) ApiCorrectDeb
 	return r
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiCorrectDebitNoteRequest) IdempotencyKey(idempotencyKey string) ApiCorrectDebitNoteRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -177,7 +177,7 @@ func (r ApiCreateDebitNoteRequest) NoteInput(noteInput NoteInput) ApiCreateDebit
 	return r
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiCreateDebitNoteRequest) IdempotencyKey(idempotencyKey string) ApiCreateDebitNoteRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -1347,7 +1347,7 @@ type ApiSendDebitNoteEmailRequest struct {
 	emailResendRequest *EmailResendRequest
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiSendDebitNoteEmailRequest) IdempotencyKey(idempotencyKey string) ApiSendDebitNoteEmailRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -1369,7 +1369,7 @@ Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y e
 
 Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: "email_resend"` y `Retry-After` hasta la medianoche (hora de Colombia).
 
-`Idempotency-Key` obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.
+Con `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id

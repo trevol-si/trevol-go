@@ -84,6 +84,9 @@ func Decide(attempt int, class string, maxRetries int, maxRetryAfter time.Durati
 
 var reClave = regexp.MustCompile(`^[!-~]{1,255}$`)
 
+// prefijoClave es el prefijo de la Idempotency-Key que genera el SDK (la de la persona nunca se toca).
+const prefijoClave = "trevol-sdk:"
+
 // ── Qué operación es ────────────────────────────────────────────────────────
 
 type plantilla struct {
@@ -294,7 +297,9 @@ func (t *transporte) RoundTrip(req *http.Request) (*http.Response, error) {
 			}
 			clave = dada
 		} else {
-			clave = o.uuid()
+			// La automática lleva el prefijo `trevol-sdk:`: el servidor, al verlo en la creación de un documento con `external_id`, usa el
+			// `external_id` como clave, y así un reintento después de reiniciar el proceso (otra clave automática) repite el mismo documento en vez de un 409.
+			clave = prefijoClave + o.uuid()
 		}
 		cabeceras.Set("Idempotency-Key", clave)
 	} else {

@@ -20,7 +20,7 @@ var _ MappedNullable = &SupportItemTax{}
 
 // SupportItemTax struct for SupportItemTax
 type SupportItemTax struct {
-	// Código (texto).
+	// Código (texto). También su nombre: `iva` (01), `ic` (02), `ica` (03), `inc` (04), `inc_bolsas` (22), `ibua` (34), `icui` (35).
 	Code string `json:"code"`
 	// Tarifa en % (ICA y ReteICA: por mil).
 	Rate *string `json:"rate,omitempty"`

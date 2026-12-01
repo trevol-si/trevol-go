@@ -35,7 +35,7 @@ func (r ApiCreateReportRunRequest) ReportRunInput(reportRunInput ReportRunInput)
 	return r
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiCreateReportRunRequest) IdempotencyKey(idempotencyKey string) ApiCreateReportRunRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r

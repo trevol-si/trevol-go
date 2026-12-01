@@ -3,6 +3,38 @@
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado, [SemVer](https://semver.org/lang/es/): antes
 de la 1.0, un cambio incompatible sube el número menor.
 
+## [0.8.0] — 2026-11-30
+
+Regenerado con la API más simple (la misma versión `2026-11-28` de la API, que el SDK sigue fijando en `Trevol-Version`; 187 operaciones
+y 70 tipos de evento). Todo es aditivo: el código que ya funciona no cambia.
+
+- Siete atajos nuevos, que arman el documento o el evento desde lo que Trevol ya tiene:
+  - `createInvoiceCreditNote` (`POST /v1/invoices/{id}/credit_notes`, `InvoiceCreditNoteInput`) devuelve parte de una factura
+    validada con una nota crédito: el cliente, la referencia y el pago salen de la factura. Manda las líneas que se devuelven
+    (`lines`, `InvoiceCreditNoteLine`, con la cantidad si es parcial) o tus propias `items`; sin ninguna, toda la factura.
+  - `voidInvoice` (`POST /v1/invoices/{id}/void`, cuerpo opcional `InvoiceVoidInput`) anula la factura con una nota crédito por todo
+    su valor (concepto 2).
+  - `createInvoiceTacitAcceptance` (`POST /v1/invoices/{id}/tacit_acceptance`, cuerpo opcional `TacitAcceptanceInput`) envía la
+    aceptación tácita (034) de una factura propia.
+  - `acknowledgeDianDocument` (030), `confirmDianDocumentReceipt` (032), `acceptDianDocument` (033) (cuerpo opcional
+    `RadianActionInput`) y `claimDianDocument` (031, `RadianClaimInput` con `reason`) envían el evento RADIAN sobre una factura
+    recibida (`POST /v1/dian_documents/{id}/acknowledge|confirm_receipt|accept|claim`).
+  Los dos primeros responden un `Document` (la nota crédito); los demás, un `RadianEvent`. Repetirlos devuelve lo mismo.
+- `file_urls` en `Document`, `EquivalentDocument`, `EquivalentDocumentAdjustment`, `SupportDocument`, `SupportDocumentAdjustment`,
+  `Payroll`, `PayrollAdjustment` y `RadianEvent` (`DocumentFileUrls`, `SupportDocumentFileUrls`, `PayrollFileUrls`,
+  `RadianEventFileUrls`): la URL de cada archivo, o `null` mientras la DIAN no lo valida.
+- `items[].vat` (opcional, en las líneas de todos los documentos): atajo del IVA; `vat: "19"` es lo mismo que
+  `taxes: [{ code: "01", rate: "19" }]`. Viaja como texto, como los demás decimales.
+- Nombres en lugar de los códigos de la DIAN: `document_type` del cliente (`nit`, `cc`, `ce`, `passport`…), el `code` de los
+  impuestos (`iva`, `inc`, `ica`…) y de las retenciones (`reteiva`, `reterenta`, `reteica`), el medio de pago (`cash`, `transfer`,
+  `credit_card`…) y el concepto de las notas (`return`, `void`, `discount`…). Los códigos siguen valiendo; solo cambian textos de la
+  documentación del código.
+- La `Idempotency-Key` es opcional en la API (desde el 30-nov-2026). El SDK sigue poniendo una en cada operación que la admite (la
+  misma en todos los reintentos), y la que pases tú no se toca.
+- La clave que genera el SDK cuando no pasas una es ahora `trevol-sdk:<uuid>` (antes, el UUID solo). Con ese prefijo, al crear un
+  documento con `external_id` el servidor usa el `external_id` como clave: un reintento después de reiniciar el proceso (que genera
+  otra clave) devuelve el mismo documento en lugar de un `409`.
+
 ## [0.7.0] — 2026-11-28
 
 Regenerado con la versión **`2026-11-28`** de la API (las mismas 180 operaciones y 70 tipos de evento). Sube el número menor porque

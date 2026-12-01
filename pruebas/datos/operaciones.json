@@ -1,5 +1,75 @@
 [
  {
+  "operationId": "acceptDianDocument",
+  "metodo": "POST",
+  "ruta": "/dian_documents/{id}/accept",
+  "recurso": "DianDocuments",
+  "idempotente": true,
+  "reintento": "seguro",
+  "binario": null,
+  "lista": null,
+  "respuesta": "RadianEvent",
+  "cuerpo": "RadianActionInput",
+  "cuerpoRequerido": false,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "Idempotency-Key",
+    "en": "header",
+    "requerido": false,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [
+   {
+    "nombre": "aceptacion",
+    "resumen": "Aceptar una factura recibida (033)",
+    "valor": {}
+   }
+  ],
+  "llave": "api_o_administracion"
+ },
+ {
+  "operationId": "acknowledgeDianDocument",
+  "metodo": "POST",
+  "ruta": "/dian_documents/{id}/acknowledge",
+  "recurso": "DianDocuments",
+  "idempotente": true,
+  "reintento": "seguro",
+  "binario": null,
+  "lista": null,
+  "respuesta": "RadianEvent",
+  "cuerpo": "RadianActionInput",
+  "cuerpoRequerido": false,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "Idempotency-Key",
+    "en": "header",
+    "requerido": false,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [
+   {
+    "nombre": "acuse",
+    "resumen": "Acusar recibo de una factura recibida (030)",
+    "valor": {}
+   }
+  ],
+  "llave": "api_o_administracion"
+ },
+ {
   "operationId": "archivePdfDesign",
   "metodo": "POST",
   "ruta": "/pdf_designs/{id}/archive",
@@ -80,6 +150,78 @@
    }
   ],
   "ejemplos": [],
+  "llave": "api_o_administracion"
+ },
+ {
+  "operationId": "claimDianDocument",
+  "metodo": "POST",
+  "ruta": "/dian_documents/{id}/claim",
+  "recurso": "DianDocuments",
+  "idempotente": true,
+  "reintento": "seguro",
+  "binario": null,
+  "lista": null,
+  "respuesta": "RadianEvent",
+  "cuerpo": "RadianClaimInput",
+  "cuerpoRequerido": true,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "Idempotency-Key",
+    "en": "header",
+    "requerido": false,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [
+   {
+    "nombre": "reclamo",
+    "resumen": "Reclamar una factura recibida (031)",
+    "valor": {
+     "reason": "goods_not_delivered"
+    }
+   }
+  ],
+  "llave": "api_o_administracion"
+ },
+ {
+  "operationId": "confirmDianDocumentReceipt",
+  "metodo": "POST",
+  "ruta": "/dian_documents/{id}/confirm_receipt",
+  "recurso": "DianDocuments",
+  "idempotente": true,
+  "reintento": "seguro",
+  "binario": null,
+  "lista": null,
+  "respuesta": "RadianEvent",
+  "cuerpo": "RadianActionInput",
+  "cuerpoRequerido": false,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "Idempotency-Key",
+    "en": "header",
+    "requerido": false,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [
+   {
+    "nombre": "recibo",
+    "resumen": "Confirmar el recibo del bien o servicio (032)",
+    "valor": {}
+   }
+  ],
   "llave": "api_o_administracion"
  },
  {
@@ -1493,6 +1635,85 @@
       }
      ]
     }
+   }
+  ],
+  "llave": "api_o_administracion"
+ },
+ {
+  "operationId": "createInvoiceCreditNote",
+  "metodo": "POST",
+  "ruta": "/invoices/{id}/credit_notes",
+  "recurso": "Invoices",
+  "idempotente": true,
+  "reintento": "seguro",
+  "binario": null,
+  "lista": null,
+  "respuesta": "Document",
+  "cuerpo": "InvoiceCreditNoteInput",
+  "cuerpoRequerido": true,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "Idempotency-Key",
+    "en": "header",
+    "requerido": false,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [
+   {
+    "nombre": "devolucion",
+    "resumen": "Devolver parte de una factura (nota crédito)",
+    "valor": {
+     "external_id": "DEV-2026-000045",
+     "lines": [
+      {
+       "line": 1,
+       "quantity": "1"
+      }
+     ],
+     "description": "Una unidad llegó dañada"
+    }
+   }
+  ],
+  "llave": "api_o_administracion"
+ },
+ {
+  "operationId": "createInvoiceTacitAcceptance",
+  "metodo": "POST",
+  "ruta": "/invoices/{id}/tacit_acceptance",
+  "recurso": "Invoices",
+  "idempotente": true,
+  "reintento": "seguro",
+  "binario": null,
+  "lista": null,
+  "respuesta": "RadianEvent",
+  "cuerpo": "TacitAcceptanceInput",
+  "cuerpoRequerido": false,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "Idempotency-Key",
+    "en": "header",
+    "requerido": false,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [
+   {
+    "nombre": "tacita",
+    "resumen": "Enviar la aceptación tácita (034)",
+    "valor": {}
    }
   ],
   "llave": "api_o_administracion"
@@ -6984,6 +7205,43 @@
     "resumen": "Seguir el catálogo más nuevo (con events [\"*\"])",
     "valor": {
      "follow_latest_catalog": true
+    }
+   }
+  ],
+  "llave": "api_o_administracion"
+ },
+ {
+  "operationId": "voidInvoice",
+  "metodo": "POST",
+  "ruta": "/invoices/{id}/void",
+  "recurso": "Invoices",
+  "idempotente": true,
+  "reintento": "seguro",
+  "binario": null,
+  "lista": null,
+  "respuesta": "Document",
+  "cuerpo": "InvoiceVoidInput",
+  "cuerpoRequerido": false,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "Idempotency-Key",
+    "en": "header",
+    "requerido": false,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [
+   {
+    "nombre": "anulacion",
+    "resumen": "Anular una factura",
+    "valor": {
+     "description": "Factura emitida por error"
     }
    }
   ],

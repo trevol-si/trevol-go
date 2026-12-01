@@ -30,7 +30,7 @@ type ApiCreateDianSyncRequest struct {
 	dianSyncInput *DianSyncInput
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiCreateDianSyncRequest) IdempotencyKey(idempotencyKey string) ApiCreateDianSyncRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r

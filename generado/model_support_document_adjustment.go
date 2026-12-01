@@ -54,6 +54,8 @@ type SupportDocumentAdjustment struct {
 	Concept *string `json:"concept,omitempty"`
 	Description *string `json:"description,omitempty"`
 	SupportDocument *SupportDocumentReference `json:"support_document,omitempty"`
+	// La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+	FileUrls *SupportDocumentFileUrls `json:"file_urls,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1020,6 +1022,38 @@ func (o *SupportDocumentAdjustment) SetSupportDocument(v SupportDocumentReferenc
 	o.SupportDocument = &v
 }
 
+// GetFileUrls returns the FileUrls field value if set, zero value otherwise.
+func (o *SupportDocumentAdjustment) GetFileUrls() SupportDocumentFileUrls {
+	if o == nil || IsNil(o.FileUrls) {
+		var ret SupportDocumentFileUrls
+		return ret
+	}
+	return *o.FileUrls
+}
+
+// GetFileUrlsOk returns a tuple with the FileUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportDocumentAdjustment) GetFileUrlsOk() (*SupportDocumentFileUrls, bool) {
+	if o == nil || IsNil(o.FileUrls) {
+		return nil, false
+	}
+	return o.FileUrls, true
+}
+
+// HasFileUrls returns a boolean if a field has been set.
+func (o *SupportDocumentAdjustment) HasFileUrls() bool {
+	if o != nil && !IsNil(o.FileUrls) {
+		return true
+	}
+
+	return false
+}
+
+// SetFileUrls gets a reference to the given SupportDocumentFileUrls and assigns it to the FileUrls field.
+func (o *SupportDocumentAdjustment) SetFileUrls(v SupportDocumentFileUrls) {
+	o.FileUrls = &v
+}
+
 func (o SupportDocumentAdjustment) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1111,6 +1145,9 @@ func (o SupportDocumentAdjustment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportDocument) {
 		toSerialize["support_document"] = o.SupportDocument
 	}
+	if !IsNil(o.FileUrls) {
+		toSerialize["file_urls"] = o.FileUrls
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1160,6 +1197,7 @@ func (o *SupportDocumentAdjustment) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "concept")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "support_document")
+		delete(additionalProperties, "file_urls")
 		o.AdditionalProperties = additionalProperties
 	}
 

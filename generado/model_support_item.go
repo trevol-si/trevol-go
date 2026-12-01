@@ -39,6 +39,8 @@ type SupportItem struct {
 	StandardCode *StandardCode `json:"standard_code,omitempty"`
 	// Fecha de la compra. Obligatoria en el acumulado semanal (entre 6 días antes de hoy y hoy); por operación no se informa.
 	PurchaseDate *string `json:"purchase_date,omitempty"`
+	// Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+	Vat *string `json:"vat,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -392,6 +394,38 @@ func (o *SupportItem) SetPurchaseDate(v string) {
 	o.PurchaseDate = &v
 }
 
+// GetVat returns the Vat field value if set, zero value otherwise.
+func (o *SupportItem) GetVat() string {
+	if o == nil || IsNil(o.Vat) {
+		var ret string
+		return ret
+	}
+	return *o.Vat
+}
+
+// GetVatOk returns a tuple with the Vat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportItem) GetVatOk() (*string, bool) {
+	if o == nil || IsNil(o.Vat) {
+		return nil, false
+	}
+	return o.Vat, true
+}
+
+// HasVat returns a boolean if a field has been set.
+func (o *SupportItem) HasVat() bool {
+	if o != nil && !IsNil(o.Vat) {
+		return true
+	}
+
+	return false
+}
+
+// SetVat gets a reference to the given string and assigns it to the Vat field.
+func (o *SupportItem) SetVat(v string) {
+	o.Vat = &v
+}
+
 func (o SupportItem) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -428,6 +462,9 @@ func (o SupportItem) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PurchaseDate) {
 		toSerialize["purchase_date"] = o.PurchaseDate
+	}
+	if !IsNil(o.Vat) {
+		toSerialize["vat"] = o.Vat
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -485,6 +522,7 @@ func (o *SupportItem) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "withholdings")
 		delete(additionalProperties, "standard_code")
 		delete(additionalProperties, "purchase_date")
+		delete(additionalProperties, "vat")
 		o.AdditionalProperties = additionalProperties
 	}
 

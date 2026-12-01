@@ -35,7 +35,7 @@ func (r ApiCreateProductRequest) CatalogProductInput(catalogProductInput Catalog
 	return r
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiCreateProductRequest) IdempotencyKey(idempotencyKey string) ApiCreateProductRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r

@@ -63,6 +63,8 @@ type EquivalentDocument struct {
 	PdfDesignId NullableString `json:"pdf_design_id,omitempty"`
 	// El diseño fijado al emitir; null mientras está pendiente.
 	PdfDesign NullablePdfDesignApplied `json:"pdf_design,omitempty"`
+	// La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+	FileUrls *DocumentFileUrls `json:"file_urls,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1284,6 +1286,38 @@ func (o *EquivalentDocument) UnsetPdfDesign() {
 	o.PdfDesign.Unset()
 }
 
+// GetFileUrls returns the FileUrls field value if set, zero value otherwise.
+func (o *EquivalentDocument) GetFileUrls() DocumentFileUrls {
+	if o == nil || IsNil(o.FileUrls) {
+		var ret DocumentFileUrls
+		return ret
+	}
+	return *o.FileUrls
+}
+
+// GetFileUrlsOk returns a tuple with the FileUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EquivalentDocument) GetFileUrlsOk() (*DocumentFileUrls, bool) {
+	if o == nil || IsNil(o.FileUrls) {
+		return nil, false
+	}
+	return o.FileUrls, true
+}
+
+// HasFileUrls returns a boolean if a field has been set.
+func (o *EquivalentDocument) HasFileUrls() bool {
+	if o != nil && !IsNil(o.FileUrls) {
+		return true
+	}
+
+	return false
+}
+
+// SetFileUrls gets a reference to the given DocumentFileUrls and assigns it to the FileUrls field.
+func (o *EquivalentDocument) SetFileUrls(v DocumentFileUrls) {
+	o.FileUrls = &v
+}
+
 func (o EquivalentDocument) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1396,6 +1430,9 @@ func (o EquivalentDocument) ToMap() (map[string]interface{}, error) {
 	if o.PdfDesign.IsSet() {
 		toSerialize["pdf_design"] = o.PdfDesign.Get()
 	}
+	if !IsNil(o.FileUrls) {
+		toSerialize["file_urls"] = o.FileUrls
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1452,6 +1489,7 @@ func (o *EquivalentDocument) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "contingency")
 		delete(additionalProperties, "pdf_design_id")
 		delete(additionalProperties, "pdf_design")
+		delete(additionalProperties, "file_urls")
 		o.AdditionalProperties = additionalProperties
 	}
 

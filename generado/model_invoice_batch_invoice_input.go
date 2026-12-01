@@ -18,10 +18,10 @@ import (
 // checks if the InvoiceBatchInvoiceInput type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &InvoiceBatchInvoiceInput{}
 
-// InvoiceBatchInvoiceInput El cuerpo de `POST /v1/invoices` (los campos y las reglas de InvoiceInput) más su `idempotency_key`. Sin `contingency` (la 03 va sola). Cada factura puede elegir su numeración con `numbering`; si no sirve, esa factura queda `failed` sin numerarse.
+// InvoiceBatchInvoiceInput El cuerpo de `POST /v1/invoices` (los campos y las reglas de InvoiceInput) y, si quieres, su `idempotency_key`. Sin `contingency` (la 03 va sola). Cada factura puede elegir su numeración con `numbering`; si no sirve, esa factura queda `failed` sin numerarse.
 type InvoiceBatchInvoiceInput struct {
-	// La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote.
-	IdempotencyKey string `json:"idempotency_key"`
+	// Opcional: la Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices), única en el lote y distinta de la del lote. Sin ella, la factura usa su `external_id` como clave (como POST /v1/invoices).
+	IdempotencyKey *string `json:"idempotency_key,omitempty"`
 	ExternalId *string `json:"external_id,omitempty"`
 	Customer *Customer `json:"customer,omitempty"`
 	Items []ItemInput `json:"items"`
@@ -53,9 +53,8 @@ type _InvoiceBatchInvoiceInput InvoiceBatchInvoiceInput
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInvoiceBatchInvoiceInput(idempotencyKey string, items []ItemInput) *InvoiceBatchInvoiceInput {
+func NewInvoiceBatchInvoiceInput(items []ItemInput) *InvoiceBatchInvoiceInput {
 	this := InvoiceBatchInvoiceInput{}
-	this.IdempotencyKey = idempotencyKey
 	this.Items = items
 	return &this
 }
@@ -68,28 +67,36 @@ func NewInvoiceBatchInvoiceInputWithDefaults() *InvoiceBatchInvoiceInput {
 	return &this
 }
 
-// GetIdempotencyKey returns the IdempotencyKey field value
+// GetIdempotencyKey returns the IdempotencyKey field value if set, zero value otherwise.
 func (o *InvoiceBatchInvoiceInput) GetIdempotencyKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.IdempotencyKey) {
 		var ret string
 		return ret
 	}
-
-	return o.IdempotencyKey
+	return *o.IdempotencyKey
 }
 
-// GetIdempotencyKeyOk returns a tuple with the IdempotencyKey field value
+// GetIdempotencyKeyOk returns a tuple with the IdempotencyKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *InvoiceBatchInvoiceInput) GetIdempotencyKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.IdempotencyKey) {
 		return nil, false
 	}
-	return &o.IdempotencyKey, true
+	return o.IdempotencyKey, true
 }
 
-// SetIdempotencyKey sets field value
+// HasIdempotencyKey returns a boolean if a field has been set.
+func (o *InvoiceBatchInvoiceInput) HasIdempotencyKey() bool {
+	if o != nil && !IsNil(o.IdempotencyKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetIdempotencyKey gets a reference to the given string and assigns it to the IdempotencyKey field.
 func (o *InvoiceBatchInvoiceInput) SetIdempotencyKey(v string) {
-	o.IdempotencyKey = v
+	o.IdempotencyKey = &v
 }
 
 // GetExternalId returns the ExternalId field value if set, zero value otherwise.
@@ -777,7 +784,9 @@ func (o InvoiceBatchInvoiceInput) MarshalJSON() ([]byte, error) {
 
 func (o InvoiceBatchInvoiceInput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["idempotency_key"] = o.IdempotencyKey
+	if !IsNil(o.IdempotencyKey) {
+		toSerialize["idempotency_key"] = o.IdempotencyKey
+	}
 	if !IsNil(o.ExternalId) {
 		toSerialize["external_id"] = o.ExternalId
 	}
@@ -852,7 +861,6 @@ func (o *InvoiceBatchInvoiceInput) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"idempotency_key",
 		"items",
 	}
 

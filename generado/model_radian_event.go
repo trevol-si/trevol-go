@@ -46,6 +46,8 @@ type RadianEvent struct {
 	Tacit *bool `json:"tacit,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	UpdatedAt NullableTime `json:"updated_at,omitempty"`
+	// La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+	FileUrls *RadianEventFileUrls `json:"file_urls,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -810,6 +812,38 @@ func (o *RadianEvent) UnsetUpdatedAt() {
 	o.UpdatedAt.Unset()
 }
 
+// GetFileUrls returns the FileUrls field value if set, zero value otherwise.
+func (o *RadianEvent) GetFileUrls() RadianEventFileUrls {
+	if o == nil || IsNil(o.FileUrls) {
+		var ret RadianEventFileUrls
+		return ret
+	}
+	return *o.FileUrls
+}
+
+// GetFileUrlsOk returns a tuple with the FileUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RadianEvent) GetFileUrlsOk() (*RadianEventFileUrls, bool) {
+	if o == nil || IsNil(o.FileUrls) {
+		return nil, false
+	}
+	return o.FileUrls, true
+}
+
+// HasFileUrls returns a boolean if a field has been set.
+func (o *RadianEvent) HasFileUrls() bool {
+	if o != nil && !IsNil(o.FileUrls) {
+		return true
+	}
+
+	return false
+}
+
+// SetFileUrls gets a reference to the given RadianEventFileUrls and assigns it to the FileUrls field.
+func (o *RadianEvent) SetFileUrls(v RadianEventFileUrls) {
+	o.FileUrls = &v
+}
+
 func (o RadianEvent) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -883,6 +917,9 @@ func (o RadianEvent) ToMap() (map[string]interface{}, error) {
 	if o.UpdatedAt.IsSet() {
 		toSerialize["updated_at"] = o.UpdatedAt.Get()
 	}
+	if !IsNil(o.FileUrls) {
+		toSerialize["file_urls"] = o.FileUrls
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -926,6 +963,7 @@ func (o *RadianEvent) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "tacit")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "updated_at")
+		delete(additionalProperties, "file_urls")
 		o.AdditionalProperties = additionalProperties
 	}
 

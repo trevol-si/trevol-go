@@ -60,6 +60,8 @@ type PayrollAdjustment struct {
 	Files *PayrollFiles `json:"files,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	UpdatedAt NullableTime `json:"updated_at,omitempty"`
+	// La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+	FileUrls *PayrollFileUrls `json:"file_urls,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1216,6 +1218,38 @@ func (o *PayrollAdjustment) UnsetUpdatedAt() {
 	o.UpdatedAt.Unset()
 }
 
+// GetFileUrls returns the FileUrls field value if set, zero value otherwise.
+func (o *PayrollAdjustment) GetFileUrls() PayrollFileUrls {
+	if o == nil || IsNil(o.FileUrls) {
+		var ret PayrollFileUrls
+		return ret
+	}
+	return *o.FileUrls
+}
+
+// GetFileUrlsOk returns a tuple with the FileUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PayrollAdjustment) GetFileUrlsOk() (*PayrollFileUrls, bool) {
+	if o == nil || IsNil(o.FileUrls) {
+		return nil, false
+	}
+	return o.FileUrls, true
+}
+
+// HasFileUrls returns a boolean if a field has been set.
+func (o *PayrollAdjustment) HasFileUrls() bool {
+	if o != nil && !IsNil(o.FileUrls) {
+		return true
+	}
+
+	return false
+}
+
+// SetFileUrls gets a reference to the given PayrollFileUrls and assigns it to the FileUrls field.
+func (o *PayrollAdjustment) SetFileUrls(v PayrollFileUrls) {
+	o.FileUrls = &v
+}
+
 func (o PayrollAdjustment) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1322,6 +1356,9 @@ func (o PayrollAdjustment) ToMap() (map[string]interface{}, error) {
 	if o.UpdatedAt.IsSet() {
 		toSerialize["updated_at"] = o.UpdatedAt.Get()
 	}
+	if !IsNil(o.FileUrls) {
+		toSerialize["file_urls"] = o.FileUrls
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1376,6 +1413,7 @@ func (o *PayrollAdjustment) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "files")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "updated_at")
+		delete(additionalProperties, "file_urls")
 		o.AdditionalProperties = additionalProperties
 	}
 

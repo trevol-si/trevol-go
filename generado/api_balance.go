@@ -34,7 +34,7 @@ func (r ApiCreateBalanceTopUpRequest) TopUpInput(topUpInput TopUpInput) ApiCreat
 	return r
 }
 
-// Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+// Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
 func (r ApiCreateBalanceTopUpRequest) IdempotencyKey(idempotencyKey string) ApiCreateBalanceTopUpRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r

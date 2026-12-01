@@ -20,7 +20,7 @@ var _ MappedNullable = &ItemWithholding{}
 
 // ItemWithholding struct for ItemWithholding
 type ItemWithholding struct {
-	// Código (texto).
+	// Código (texto). También su nombre: `reteiva` (05), `reterenta` (06), `reteica` (07).
 	Code string `json:"code"`
 	// Tarifa en % (ICA y ReteICA: por mil).
 	Rate string `json:"rate"`

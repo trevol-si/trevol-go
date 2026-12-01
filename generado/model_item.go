@@ -12,6 +12,7 @@ package generado
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the Item type satisfies the MappedNullable interface at compile time
@@ -23,13 +24,13 @@ type Item struct {
 	ProductId *string `json:"product_id,omitempty"`
 	// Código (texto).
 	Code *string `json:"code,omitempty"`
-	Description *string `json:"description,omitempty"`
+	Description string `json:"description"`
 	// Unidad de medida (tabla 13.3.6). Por defecto 94 (unidad).
 	Unit *string `json:"unit,omitempty"`
 	// Número o texto decimal con punto («150000.50»).
-	Quantity *string `json:"quantity,omitempty"`
+	Quantity string `json:"quantity"`
 	// Precio unitario SIN impuestos.
-	UnitPrice *string `json:"unit_price,omitempty"`
+	UnitPrice string `json:"unit_price"`
 	// Impuestos de la línea: {code, rate} porcentual, {code: \"01\", excluded: true} o nominal {code, unit_amount, unit?, quantity?}.
 	Taxes []ItemTax `json:"taxes,omitempty"`
 	Discounts []ItemAllowance `json:"discounts,omitempty"`
@@ -54,6 +55,8 @@ type Item struct {
 	Notary *ItemNotary `json:"notary,omitempty"`
 	// Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas.
 	Properties []ItemProperty `json:"properties,omitempty"`
+	// Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+	Vat *string `json:"vat,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -63,8 +66,11 @@ type _Item Item
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewItem() *Item {
+func NewItem(description string, quantity string, unitPrice string) *Item {
 	this := Item{}
+	this.Description = description
+	this.Quantity = quantity
+	this.UnitPrice = unitPrice
 	return &this
 }
 
@@ -140,36 +146,28 @@ func (o *Item) SetCode(v string) {
 	o.Code = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value
 func (o *Item) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Description
+
+	return o.Description
 }
 
-// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// GetDescriptionOk returns a tuple with the Description field value
 // and a boolean to check if the value has been set.
 func (o *Item) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return &o.Description, true
 }
 
-// HasDescription returns a boolean if a field has been set.
-func (o *Item) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
-		return true
-	}
-
-	return false
-}
-
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription sets field value
 func (o *Item) SetDescription(v string) {
-	o.Description = &v
+	o.Description = v
 }
 
 // GetUnit returns the Unit field value if set, zero value otherwise.
@@ -204,68 +202,52 @@ func (o *Item) SetUnit(v string) {
 	o.Unit = &v
 }
 
-// GetQuantity returns the Quantity field value if set, zero value otherwise.
+// GetQuantity returns the Quantity field value
 func (o *Item) GetQuantity() string {
-	if o == nil || IsNil(o.Quantity) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Quantity
+
+	return o.Quantity
 }
 
-// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// GetQuantityOk returns a tuple with the Quantity field value
 // and a boolean to check if the value has been set.
 func (o *Item) GetQuantityOk() (*string, bool) {
-	if o == nil || IsNil(o.Quantity) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Quantity, true
+	return &o.Quantity, true
 }
 
-// HasQuantity returns a boolean if a field has been set.
-func (o *Item) HasQuantity() bool {
-	if o != nil && !IsNil(o.Quantity) {
-		return true
-	}
-
-	return false
-}
-
-// SetQuantity gets a reference to the given string and assigns it to the Quantity field.
+// SetQuantity sets field value
 func (o *Item) SetQuantity(v string) {
-	o.Quantity = &v
+	o.Quantity = v
 }
 
-// GetUnitPrice returns the UnitPrice field value if set, zero value otherwise.
+// GetUnitPrice returns the UnitPrice field value
 func (o *Item) GetUnitPrice() string {
-	if o == nil || IsNil(o.UnitPrice) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.UnitPrice
+
+	return o.UnitPrice
 }
 
-// GetUnitPriceOk returns a tuple with the UnitPrice field value if set, nil otherwise
+// GetUnitPriceOk returns a tuple with the UnitPrice field value
 // and a boolean to check if the value has been set.
 func (o *Item) GetUnitPriceOk() (*string, bool) {
-	if o == nil || IsNil(o.UnitPrice) {
+	if o == nil {
 		return nil, false
 	}
-	return o.UnitPrice, true
+	return &o.UnitPrice, true
 }
 
-// HasUnitPrice returns a boolean if a field has been set.
-func (o *Item) HasUnitPrice() bool {
-	if o != nil && !IsNil(o.UnitPrice) {
-		return true
-	}
-
-	return false
-}
-
-// SetUnitPrice gets a reference to the given string and assigns it to the UnitPrice field.
+// SetUnitPrice sets field value
 func (o *Item) SetUnitPrice(v string) {
-	o.UnitPrice = &v
+	o.UnitPrice = v
 }
 
 // GetTaxes returns the Taxes field value if set, zero value otherwise.
@@ -748,6 +730,38 @@ func (o *Item) SetProperties(v []ItemProperty) {
 	o.Properties = v
 }
 
+// GetVat returns the Vat field value if set, zero value otherwise.
+func (o *Item) GetVat() string {
+	if o == nil || IsNil(o.Vat) {
+		var ret string
+		return ret
+	}
+	return *o.Vat
+}
+
+// GetVatOk returns a tuple with the Vat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Item) GetVatOk() (*string, bool) {
+	if o == nil || IsNil(o.Vat) {
+		return nil, false
+	}
+	return o.Vat, true
+}
+
+// HasVat returns a boolean if a field has been set.
+func (o *Item) HasVat() bool {
+	if o != nil && !IsNil(o.Vat) {
+		return true
+	}
+
+	return false
+}
+
+// SetVat gets a reference to the given string and assigns it to the Vat field.
+func (o *Item) SetVat(v string) {
+	o.Vat = &v
+}
+
 func (o Item) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -764,18 +778,12 @@ func (o Item) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Code) {
 		toSerialize["code"] = o.Code
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
-	}
+	toSerialize["description"] = o.Description
 	if !IsNil(o.Unit) {
 		toSerialize["unit"] = o.Unit
 	}
-	if !IsNil(o.Quantity) {
-		toSerialize["quantity"] = o.Quantity
-	}
-	if !IsNil(o.UnitPrice) {
-		toSerialize["unit_price"] = o.UnitPrice
-	}
+	toSerialize["quantity"] = o.Quantity
+	toSerialize["unit_price"] = o.UnitPrice
 	if !IsNil(o.Taxes) {
 		toSerialize["taxes"] = o.Taxes
 	}
@@ -821,6 +829,9 @@ func (o Item) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Properties) {
 		toSerialize["properties"] = o.Properties
 	}
+	if !IsNil(o.Vat) {
+		toSerialize["vat"] = o.Vat
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -830,6 +841,29 @@ func (o Item) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *Item) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"description",
+		"quantity",
+		"unit_price",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varItem := _Item{}
 
 	err = json.Unmarshal(data, &varItem)
@@ -864,6 +898,7 @@ func (o *Item) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "consignment")
 		delete(additionalProperties, "notary")
 		delete(additionalProperties, "properties")
+		delete(additionalProperties, "vat")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -52,6 +52,8 @@ type SupportDocument struct {
 	AllowanceCharges []AllowanceCharge `json:"allowance_charges,omitempty"`
 	Transmission *string `json:"transmission,omitempty"`
 	AdjustmentNote NullableSupportAdjustmentReference `json:"adjustment_note,omitempty"`
+	// La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+	FileUrls *SupportDocumentFileUrls `json:"file_urls,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -996,6 +998,38 @@ func (o *SupportDocument) UnsetAdjustmentNote() {
 	o.AdjustmentNote.Unset()
 }
 
+// GetFileUrls returns the FileUrls field value if set, zero value otherwise.
+func (o *SupportDocument) GetFileUrls() SupportDocumentFileUrls {
+	if o == nil || IsNil(o.FileUrls) {
+		var ret SupportDocumentFileUrls
+		return ret
+	}
+	return *o.FileUrls
+}
+
+// GetFileUrlsOk returns a tuple with the FileUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportDocument) GetFileUrlsOk() (*SupportDocumentFileUrls, bool) {
+	if o == nil || IsNil(o.FileUrls) {
+		return nil, false
+	}
+	return o.FileUrls, true
+}
+
+// HasFileUrls returns a boolean if a field has been set.
+func (o *SupportDocument) HasFileUrls() bool {
+	if o != nil && !IsNil(o.FileUrls) {
+		return true
+	}
+
+	return false
+}
+
+// SetFileUrls gets a reference to the given SupportDocumentFileUrls and assigns it to the FileUrls field.
+func (o *SupportDocument) SetFileUrls(v SupportDocumentFileUrls) {
+	o.FileUrls = &v
+}
+
 func (o SupportDocument) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1084,6 +1118,9 @@ func (o SupportDocument) ToMap() (map[string]interface{}, error) {
 	if o.AdjustmentNote.IsSet() {
 		toSerialize["adjustment_note"] = o.AdjustmentNote.Get()
 	}
+	if !IsNil(o.FileUrls) {
+		toSerialize["file_urls"] = o.FileUrls
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1132,6 +1169,7 @@ func (o *SupportDocument) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "allowance_charges")
 		delete(additionalProperties, "transmission")
 		delete(additionalProperties, "adjustment_note")
+		delete(additionalProperties, "file_urls")
 		o.AdditionalProperties = additionalProperties
 	}
 

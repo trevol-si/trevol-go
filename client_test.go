@@ -116,7 +116,7 @@ func TestGeneraUnaClaveYLaRepiteEnLosTresIntentos(t *testing.T) {
 		claves[p.cabeceras.Get("Idempotency-Key")] = true
 		cuerpos[p.cuerpo] = true
 	}
-	if len(claves) != 1 || !claves["00000000-0000-4000-8000-000000000001"] {
+	if len(claves) != 1 || !claves["trevol-sdk:00000000-0000-4000-8000-000000000001"] {
 		t.Errorf("claves = %v", claves)
 	}
 	if len(cuerpos) != 1 || !strings.Contains(ps[2].cuerpo, `"external_id":"VENTA-2026-000123"`) {
@@ -153,7 +153,7 @@ func TestLaLlevaElErrorParaReintentarMasTardeConLaMisma(t *testing.T) {
 	b := nuevoBanco(t, problemaResp(422, "dian_rejected", nil, nil))
 	_, err := crearFactura(t, b)
 	var te *Error
-	if !errors.As(err, &te) || te.Kind != KindDianRejected || te.IdempotencyKey != "00000000-0000-4000-8000-000000000001" {
+	if !errors.As(err, &te) || te.Kind != KindDianRejected || te.IdempotencyKey != "trevol-sdk:00000000-0000-4000-8000-000000000001" {
 		t.Errorf("err = %#v", te)
 	}
 }
