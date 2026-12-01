@@ -5091,11 +5091,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -5278,7 +5277,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -5516,7 +5515,7 @@
       }
      }
     },
-    "description": "Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (`document_type: \"02\"`), la moneda extranjera (`currency`), los términos de entrega (`delivery_terms`), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (`operation_type`). El envío físico de la mercancía va en `shipment` (no en `delivery`: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
+    "description": "Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (`document_type: \"02\"`), la moneda extranjera (`currency`), los términos de entrega (`delivery_terms`), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (`operation_type`). El envío físico de la mercancía va en `shipment` (no en `delivery`: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
     "tags": [
      "Facturas"
     ],
@@ -6052,11 +6051,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -6239,7 +6237,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -6386,11 +6384,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -6427,7 +6424,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -6576,11 +6573,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -7415,11 +7411,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -7497,7 +7492,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -8149,11 +8144,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -8231,7 +8225,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -8378,11 +8372,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -8419,7 +8412,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -8568,11 +8561,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -9407,11 +9399,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -9482,7 +9473,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -10127,11 +10118,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -10202,7 +10192,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -10349,11 +10339,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -10390,7 +10379,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -10539,11 +10528,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -11378,11 +11366,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -11551,7 +11538,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -11789,7 +11776,7 @@
       }
      }
     },
-    "description": "Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de `numbering`), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (`company_not_enabled` con `reason: missing_software`) y un rango vigente con números libres (`numbering_unavailable`, `no_resolution`). La `purchase_date` de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
+    "description": "Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de `numbering`), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan. La empresa necesita su software registrado ante la DIAN (`company_not_enabled` con `reason: missing_software`) y un rango vigente con números libres (`numbering_unavailable`, `no_resolution`). La `purchase_date` de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
     "tags": [
      "Documento soporte"
     ],
@@ -12313,11 +12300,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -12486,7 +12472,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -12634,11 +12620,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -12754,7 +12739,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -13072,7 +13057,7 @@
       }
      }
     },
-    "description": "El `ApplicationResponse` con que la DIAN contestó (`application/xml`), en las dos versiones.",
+    "description": "El `ApplicationResponse` con que la DIAN contestó (`application/xml`).",
     "tags": [
      "Documento soporte"
     ],
@@ -13097,11 +13082,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -13172,7 +13156,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -13395,7 +13379,7 @@
       }
      }
     },
-    "description": "Genera la **nota de ajuste de un documento soporte** (95): corrige o anula una compra ya validada. El documento que ajusta es de Trevol (`support_document.id`) o de otra plataforma (`number`, `cuds`, `issue_date` y `total`). `concept` 1 a 5; el 2 anula y lleva exactamente los valores del documento. Sin `seller` hereda el del documento de Trevol. La suma de las notas no puede pasar del saldo del documento. Un documento soporte rechazado no se ajusta: se corrige con `PUT`.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
+    "description": "Genera la **nota de ajuste de un documento soporte** (95): corrige o anula una compra ya validada. El documento que ajusta es de Trevol (`support_document.id`) o de otra plataforma (`number`, `cuds`, `issue_date` y `total`). `concept` 1 a 5; el 2 anula y lleva exactamente los valores del documento. Sin `seller` hereda el del documento de Trevol. La suma de las notas no puede pasar del saldo del documento. Un documento soporte rechazado no se ajusta: se corrige con `PUT`.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
     "tags": [
      "Documento soporte"
     ],
@@ -13821,11 +13805,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -13896,7 +13879,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -14044,11 +14027,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -14085,7 +14067,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -14428,11 +14410,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -14641,7 +14622,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -14924,7 +14905,7 @@
       }
      }
     },
-    "description": "Genera un **documento equivalente electrónico**: el tiquete POS (20, por defecto) o cualquiera de los otros nueve tipos de la tabla 16.3 (`document_type`: 25 cine, 27 espectáculos, 30 juegos, 35 transporte, 40 peajes, 45 extracto, 50 tiquete aéreo, 55 bolsa de valores, 60 servicios públicos; cada uno con su información propia en `extension`). El POS lleva su caja en `pos.register` y, si la empresa tiene varias cajas, el prefijo de su resolución en `numbering.prefix`. Se expide como la factura: PDF, ZIP y correo después del 201 (espera `equivalent_document.delivered` o consulta `delivery.status`). La contingencia 07 (documento físico) se pide con `contingency`; la 08 (la DIAN no contestó) la decide Trevol y responde `202` con `status: contingency`. En habilitación, el set de pruebas por tipo es automático: mientras la DIAN lo valida responde `202 validating` en las dos versiones y reintentar no vuelve a mandarlo. Cómo se calcula el CUDE del POS depende del despliegue del servicio, no de la empresa.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
+    "description": "Genera un **documento equivalente electrónico**: el tiquete POS (20, por defecto) o cualquiera de los otros nueve tipos de la tabla 16.3 (`document_type`: 25 cine, 27 espectáculos, 30 juegos, 35 transporte, 40 peajes, 45 extracto, 50 tiquete aéreo, 55 bolsa de valores, 60 servicios públicos; cada uno con su información propia en `extension`). El POS lleva su caja en `pos.register` y, si la empresa tiene varias cajas, el prefijo de su resolución en `numbering.prefix`. Se expide como la factura: PDF, ZIP y correo después del 201 (espera `equivalent_document.delivered` o consulta `delivery.status`). La contingencia 07 (documento físico) se pide con `contingency`; la 08 (la DIAN no contestó) la decide Trevol y responde `202` con `status: contingency`. En habilitación, el set de pruebas por tipo es automático: mientras la DIAN lo valida responde `202 validating` y reintentar no vuelve a mandarlo. Cómo se calcula el CUDE del POS depende del despliegue del servicio, no de la empresa.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
     "tags": [
      "Documento equivalente"
     ],
@@ -15634,11 +15615,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -15847,7 +15827,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -16040,11 +16020,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -16189,7 +16168,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -16381,11 +16360,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -17311,11 +17289,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -17392,7 +17369,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -17660,7 +17637,7 @@
       }
      }
     },
-    "description": "Genera la **nota de ajuste de un documento equivalente**: crédito (94) o débito (93) según `note_type`. El documento que ajusta es de Trevol (`equivalent_document.id`) o de otra plataforma. `concept` 1 a 5 (el 2 anula y lleva exactamente los valores del documento). Sin `customer` toma el del documento; en juegos el adquirente es la DIAN. Se expide como el documento: PDF, ZIP y correo.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
+    "description": "Genera la **nota de ajuste de un documento equivalente**: crédito (94) o débito (93) según `note_type`. El documento que ajusta es de Trevol (`equivalent_document.id`) o de otra plataforma. `concept` 1 a 5 (el 2 anula y lleva exactamente los valores del documento). Sin `customer` toma el del documento; en juegos el adquirente es la DIAN. Se expide como el documento: PDF, ZIP y correo.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
     "tags": [
      "Documento equivalente"
     ],
@@ -18218,11 +18195,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -18299,7 +18275,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -18492,11 +18468,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -18533,7 +18508,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`.",
       "headers": {
        "Location": {
         "schema": {
@@ -18725,11 +18700,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -19655,11 +19629,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -19869,7 +19842,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`. También `status: validating` (en las dos versiones): el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. También `status: validating`: el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
       "headers": {
        "Location": {
         "schema": {
@@ -20167,7 +20140,7 @@
       }
      }
     },
-    "description": "Emite el documento soporte de pago de **nómina electrónica** (102) de un trabajador para un periodo. Trevol valida todo el contrato (periodo, trabajador, devengados y deducciones) ANTES de reservar, calcula los totales, numera (prefijo de nómina de la empresa), firma y lo manda a la DIAN. **En producción hay un solo 102 por trabajador y por mes** (art. 1.5.3.2.2): otro es `409 duplicate_document` con `existing_id`; para cambiarlo usa `POST /v1/payroll_adjustments`. La empresa debe tener la nómina habilitada ante la DIAN (`company_not_enabled`, `payroll_not_enabled`): con una llave `live`, `habilitada`; con una `test`, también el set de pruebas (`GET /v1/company` → `capabilities.payroll`). En el set de pruebas de habilitación responde `202 validating` en las dos versiones y reintentar no lo reenvía. No hay PDF ni correo: `xml`, `zip` y `dian_response`. Se cobra por empleado. Los datos del trabajador solo salen al dueño de la llave: no van en los webhooks ni en el registro de peticiones, y la respuesta guardada para la idempotencia no los copia.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
+    "description": "Emite el documento soporte de pago de **nómina electrónica** (102) de un trabajador para un periodo. Trevol valida todo el contrato (periodo, trabajador, devengados y deducciones) ANTES de reservar, calcula los totales, numera (prefijo de nómina de la empresa), firma y lo manda a la DIAN. **En producción hay un solo 102 por trabajador y por mes** (art. 1.5.3.2.2): otro es `409 duplicate_document` con `existing_id`; para cambiarlo usa `POST /v1/payroll_adjustments`. La empresa debe tener la nómina habilitada ante la DIAN (`company_not_enabled`, `payroll_not_enabled`): con una llave `live`, `habilitada`; con una `test`, también el set de pruebas (`GET /v1/company` → `capabilities.payroll`). En el set de pruebas de habilitación responde `202 validating` y reintentar no lo reenvía. No hay PDF ni correo: `xml`, `zip` y `dian_response`. Se cobra por empleado. Los datos del trabajador solo salen al dueño de la llave: no van en los webhooks ni en el registro de peticiones, y la respuesta guardada para la idempotencia no los copia.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
     "tags": [
      "Nómina electrónica"
     ],
@@ -20885,11 +20858,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -21099,7 +21071,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`. También `status: validating` (en las dos versiones): el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. También `status: validating`: el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
       "headers": {
        "Location": {
         "schema": {
@@ -21292,11 +21264,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -21425,7 +21396,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`. También `status: validating` (en las dos versiones): el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. También `status: validating`: el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
       "headers": {
        "Location": {
         "schema": {
@@ -22009,11 +21980,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -22148,7 +22118,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`. También `status: validating` (en las dos versiones): el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. También `status: validating`: el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
       "headers": {
        "Location": {
         "schema": {
@@ -22416,7 +22386,7 @@
       }
      }
     },
-    "description": "Emite la **nota de ajuste de nómina electrónica** (103). `type: \"replace\"` (Reemplazar) lleva la nómina completa corregida; `type: \"delete\"` (Eliminar) solo el predecesor y las notas. El `predecessor` es una nómina de Trevol (`pr_…` o `pra_…`, validada) o una de otra plataforma (`number`, `cune`, `issue_date`); es de la misma empresa y ambiente de la llave, del mismo trabajador, y el último de su cadena. Una nómina eliminada no se ajusta.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
+    "description": "Emite la **nota de ajuste de nómina electrónica** (103). `type: \"replace\"` (Reemplazar) lleva la nómina completa corregida; `type: \"delete\"` (Eliminar) solo el predecesor y las notas. El `predecessor` es una nómina de Trevol (`pr_…` o `pra_…`, validada) o una de otra plataforma (`number`, `cune`, `issue_date`); es de la misma empresa y ambiente de la llave, del mismo trabajador, y el último de su cadena. Una nómina eliminada no se ajusta.\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
     "tags": [
      "Nómina electrónica"
     ],
@@ -23059,11 +23029,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -23198,7 +23167,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`. También `status: validating` (en las dos versiones): el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. También `status: validating`: el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
       "headers": {
        "Location": {
         "schema": {
@@ -23391,11 +23360,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -23432,7 +23400,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`. También `status: validating` (en las dos versiones): el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. También `status: validating`: el set de pruebas de habilitación de nómina recibió el documento y todavía lo valida; reintentar con la misma Idempotency-Key, `POST …/send` o corregir responde lo mismo SIN reenviar (`PUT` en ese estado es 409 `invalid_state`).",
       "headers": {
        "Location": {
         "schema": {
@@ -24016,11 +23984,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -24168,7 +24135,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`. También `status: validating` (en las dos versiones): la DIAN respondió 98; reintentar con la misma Idempotency-Key o `POST …/send` responde lo mismo SIN reenviar. En la 2026-10-21, el evento anterior que aún no aparece es 409 `previous_event_pending`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. También `status: validating`: la DIAN respondió 98; reintentar con la misma Idempotency-Key o `POST …/send` responde lo mismo SIN reenviar.",
       "headers": {
        "Location": {
         "schema": {
@@ -24259,7 +24226,7 @@
           }
          },
          "previo": {
-          "summary": "Solo en la 2026-10-21: la DIAN todavía no muestra el evento anterior",
+          "summary": "Poco común: la DIAN todavía no muestra el evento anterior",
           "value": {
            "type": "https://platform.trevol.si/docs/errores#previous_event_pending",
            "title": "Falta el evento anterior en la DIAN",
@@ -24489,7 +24456,7 @@
       }
      }
     },
-    "description": "Envía un **evento RADIAN** sobre una factura: el acuse de recibo (030), el reclamo (031), el recibo del bien o servicio (032) y la aceptación expresa (033) de una factura RECIBIDA (`invoice`), o la aceptación tácita (034) de una factura PROPIA a crédito: de Trevol (`invoice_id`) o emitida antes con otro software y traída por la sincronización con la DIAN (`invoice: {cufe, number?}`; exactamente uno de los dos). Los eventos 035 a 051 necesitan un participante RADIAN y no están disponibles. El 030 y el 032 necesitan el representante legal de la empresa (lo firma): se configura en la app. **Un rechazo es final**: el siguiente intento es otro evento, con otro número (`POST` nuevo). Un evento vivo del mismo código sobre la misma factura es `409 duplicate_document` con `existing_id`: reintenta ese con `POST …/send`. `already_registered: true` (con `201`) solo significa que la DIAN ya mostraba el CUDE de ESTE evento; si la factura ya tenía ese evento por otro camino es `422 dian_rejected` con `already_registered_elsewhere: true`. La DIAN pide el evento anterior antes del siguiente: en la 2026-10-21 es `409 previous_event_pending`; en la 2026-10-22, `202 processing` y Trevol lo manda cuando aparezca. Si la DIAN contesta 98 («en proceso de validación») es `202 validating`: no reenvíes. Para saber si el 034 procede antes de pedirlo, usa `GET /v1/invoices/{id}/tacit_acceptance` (o, por CUFE, `GET /v1/radian_events/tacit_acceptance?cufe=…`).\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; un rechazo es final: el siguiente intento es otro `POST`, con otro número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
+    "description": "Envía un **evento RADIAN** sobre una factura: el acuse de recibo (030), el reclamo (031), el recibo del bien o servicio (032) y la aceptación expresa (033) de una factura RECIBIDA (`invoice`), o la aceptación tácita (034) de una factura PROPIA a crédito: de Trevol (`invoice_id`) o emitida antes con otro software y traída por la sincronización con la DIAN (`invoice: {cufe, number?}`; exactamente uno de los dos). Los eventos 035 a 051 necesitan un participante RADIAN y no están disponibles. El 030 y el 032 necesitan el representante legal de la empresa (lo firma): se configura en la app. **Un rechazo es final**: el siguiente intento es otro evento, con otro número (`POST` nuevo). Un evento vivo del mismo código sobre la misma factura es `409 duplicate_document` con `existing_id`: reintenta ese con `POST …/send`. `already_registered: true` (con `201`) solo significa que la DIAN ya mostraba el CUDE de ESTE evento; si la factura ya tenía ese evento por otro camino es `422 dian_rejected` con `already_registered_elsewhere: true`. La DIAN pide el evento anterior antes del siguiente: si todavía no lo muestra, `202 processing` y Trevol lo manda cuando aparezca. Si la DIAN contesta 98 («en proceso de validación») es `202 validating`: no reenvíes. Para saber si el 034 procede antes de pedirlo, usa `GET /v1/invoices/{id}/tacit_acceptance` (o, por CUFE, `GET /v1/radian_events/tacit_acceptance?cufe=…`).\n\n**Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; un rechazo es final: el siguiente intento es otro `POST`, con otro número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.",
     "tags": [
      "Eventos RADIAN"
     ],
@@ -24963,11 +24930,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -25041,7 +25007,7 @@
       }
      },
      "202": {
-      "description": "Versión 2026-10-22: la DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. En 2026-10-21 la DIAN sin contestar es un 503 `dian_unavailable`. También `status: validating` (en las dos versiones): la DIAN respondió 98; reintentar con la misma Idempotency-Key o `POST …/send` responde lo mismo SIN reenviar. En la 2026-10-21, el evento anterior que aún no aparece es 409 `previous_event_pending`.",
+      "description": "La DIAN no contestó (`status: processing`; Trevol termina el documento y avisa por webhook; no crees otro documento para la misma venta, y si repites con la misma Idempotency-Key respondemos sin enviar) o el documento se está enviando (`status: sending`); también la contingencia (`status: contingency`). Lleva `Location` y, salvo la contingencia, `Retry-After: 30`. También `status: validating`: la DIAN respondió 98; reintentar con la misma Idempotency-Key o `POST …/send` responde lo mismo SIN reenviar.",
       "headers": {
        "Location": {
         "schema": {
@@ -25496,11 +25462,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -30384,11 +30349,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -36611,11 +36575,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -36963,11 +36926,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -37307,11 +37269,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -37649,11 +37610,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -37993,11 +37953,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -38335,11 +38294,10 @@
       "name": "Trevol-Version",
       "in": "header",
       "required": false,
-      "description": "La versión de la API. Si no viene, la de la llave (las de antes de la fase 2 quedan en 2026-10-21, las creadas desde el 22-oct de 2026 hasta la salida de la 2026-11-18 en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
+      "description": "La versión de la API. Si no viene, la de la llave (las creadas hasta la salida de la 2026-11-18 están en 2026-10-22, las de esa salida hasta la de la 2026-11-28 en 2026-11-18; las nuevas nacen en 2026-11-28).",
       "schema": {
        "type": "string",
        "enum": [
-        "2026-10-21",
         "2026-10-22",
         "2026-11-18",
         "2026-11-28"
@@ -48362,7 +48320,6 @@
     "schema": {
      "type": "string",
      "enum": [
-      "2026-10-21",
       "2026-10-22",
       "2026-11-18",
       "2026-11-28"
@@ -48866,11 +48823,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -49684,11 +49641,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -49769,11 +49726,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -49924,11 +49881,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -50034,11 +49991,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -53507,7 +53464,7 @@
        "error",
        "processing"
       ],
-      "description": "`validating`: el set de pruebas de la DIAN (habilitación) recibió la nómina y todavía la valida; no es un error, responde 202 en las dos versiones y Trevol solo consulta (nunca reenvía). `processing`: solo en la versión 2026-10-22, la DIAN no contestó y Trevol sigue resolviendo el documento."
+      "description": "`validating`: el set de pruebas de la DIAN (habilitación) recibió la nómina y todavía la valida; no es un error, responde 202 y Trevol solo consulta (nunca reenvía). `processing`: la DIAN no contestó y Trevol sigue resolviendo el documento."
      },
      "number": {
       "type": [
@@ -53798,7 +53755,7 @@
        "error",
        "processing"
       ],
-      "description": "`validating`: el set de pruebas de la DIAN (habilitación) recibió la nómina y todavía la valida; no es un error, responde 202 en las dos versiones y Trevol solo consulta (nunca reenvía). `processing`: solo en la versión 2026-10-22, la DIAN no contestó y Trevol sigue resolviendo el documento."
+      "description": "`validating`: el set de pruebas de la DIAN (habilitación) recibió la nómina y todavía la valida; no es un error, responde 202 y Trevol solo consulta (nunca reenvía). `processing`: la DIAN no contestó y Trevol sigue resolviendo el documento."
      },
      "number": {
       "type": [
@@ -54163,7 +54120,7 @@
        "error",
        "processing"
       ],
-      "description": "`validating`: la DIAN respondió 98 («en proceso de validación»); no es un error, responde 202 en las dos versiones y Trevol solo consulta (el 98 significa «no reenvíes»). `processing`: solo en la 2026-10-22, un envío en duda o el evento anterior que aún no aparece: Trevol lo sigue resolviendo. `error` incluye el envío en duda de la 2026-10-21."
+      "description": "`validating`: la DIAN respondió 98 («en proceso de validación»); no es un error, responde 202 y Trevol solo consulta (el 98 significa «no reenvíes»). `processing`: un envío en duda o el evento anterior que aún no aparece: Trevol lo sigue resolviendo."
      },
      "event_code": {
       "type": "string",
@@ -54475,7 +54432,7 @@
        "contingency",
        "processing"
       ],
-      "description": "`processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`."
+      "description": "`processing`: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta)."
      },
      "number": {
       "type": [
@@ -55062,7 +55019,7 @@
        "error",
        "processing"
       ],
-      "description": "`processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`."
+      "description": "`processing`: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta)."
      },
      "number": {
       "type": [
@@ -55479,7 +55436,7 @@
        "error",
        "processing"
       ],
-      "description": "`processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`."
+      "description": "`processing`: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta)."
      },
      "number": {
       "type": [
@@ -55884,7 +55841,7 @@
        "processing",
        "validating"
       ],
-      "description": "`processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`. `validating`: el set de pruebas de la DIAN (habilitación) recibió el documento y todavía lo valida; no es un error, responde 202 en las dos versiones y Trevol solo consulta (nunca reenvía)."
+      "description": "`processing`: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). `validating`: el set de pruebas de la DIAN (habilitación) recibió el documento y todavía lo valida; no es un error, responde 202 y Trevol solo consulta (nunca reenvía)."
      },
      "number": {
       "type": [
@@ -56434,7 +56391,7 @@
        "processing",
        "validating"
       ],
-      "description": "`processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`. `validating`: el set de pruebas de la DIAN (habilitación) recibió el documento y todavía lo valida; no es un error, responde 202 en las dos versiones y Trevol solo consulta (nunca reenvía)."
+      "description": "`processing`: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). `validating`: el set de pruebas de la DIAN (habilitación) recibió el documento y todavía lo valida; no es un error, responde 202 y Trevol solo consulta (nunca reenvía)."
      },
      "number": {
       "type": [
@@ -56880,7 +56837,7 @@
    },
    "Delivery": {
     "type": "object",
-    "description": "Con la versión 2026-10-22, el PDF, el ZIP y el correo se hacen en segundo plano después del 201: casi siempre llegan `pending` y se completan en segundos (GET o el evento `….delivered`). Si pides …/pdf o …/zip antes, se generan al momento. Con la 2026-10-21 se hacen antes del 201, como en la fase 1.",
+    "description": "El PDF, el ZIP y el correo se hacen en segundo plano después del 201: casi siempre llegan `pending` y se completan en segundos (GET o el evento `….delivered`). Si pides …/pdf o …/zip antes, se generan al momento.",
     "properties": {
      "status": {
       "type": [
@@ -57275,7 +57232,6 @@
        "null"
       ],
       "enum": [
-       "2026-10-21",
        "2026-10-22",
        "2026-11-18",
        "2026-11-28",
@@ -57459,7 +57415,6 @@
        "api_version": {
         "type": "string",
         "enum": [
-         "2026-10-21",
          "2026-10-22",
          "2026-11-18",
          "2026-11-28"
@@ -62801,11 +62756,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -62924,11 +62879,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -63034,11 +62989,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -63144,7 +63099,6 @@
      "api_version": {
       "type": "string",
       "enum": [
-       "2026-10-21",
        "2026-10-22",
        "2026-11-18",
        "2026-11-28"
@@ -63478,12 +63432,12 @@
        "null"
       ],
       "enum": [
-       "2026-10-21",
        "2026-10-22",
        "2026-11-18",
        "2026-11-28",
        null
-      ]
+      ],
+      "description": "La versión de la API de la llave; null si no tiene o si la suya se retiró."
      },
      "prefix": {
       "type": "string",
@@ -63892,7 +63846,7 @@
        "error",
        "processing"
       ],
-      "description": "`validating`: la DIAN respondió 98 («en proceso de validación»); no es un error, responde 202 en las dos versiones y Trevol solo consulta (el 98 significa «no reenvíes»). `processing`: solo en la 2026-10-22, un envío en duda o el evento anterior que aún no aparece: Trevol lo sigue resolviendo. `error` incluye el envío en duda de la 2026-10-21."
+      "description": "`validating`: la DIAN respondió 98 («en proceso de validación»); no es un error, responde 202 y Trevol solo consulta (el 98 significa «no reenvíes»). `processing`: un envío en duda o el evento anterior que aún no aparece: Trevol lo sigue resolviendo."
      },
      "event_code": {
       "type": "string",

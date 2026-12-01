@@ -24,7 +24,7 @@ type EquivalentDocument struct {
 	Id *string `json:"id,omitempty"`
 	Object *string `json:"object,omitempty"`
 	Environment *string `json:"environment,omitempty"`
-	// `processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`. `validating`: el set de pruebas de la DIAN (habilitación) recibió el documento y todavía lo valida; no es un error, responde 202 en las dos versiones y Trevol solo consulta (nunca reenvía).
+	// `processing`: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). `validating`: el set de pruebas de la DIAN (habilitación) recibió el documento y todavía lo valida; no es un error, responde 202 y Trevol solo consulta (nunca reenvía).
 	Status *string `json:"status,omitempty"`
 	Number NullableString `json:"number,omitempty"`
 	Prefix NullableString `json:"prefix,omitempty"`

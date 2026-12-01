@@ -26,7 +26,7 @@ type SupportDocumentAdjustment struct {
 	Environment *string `json:"environment,omitempty"`
 	// Solo en el entorno SIMULADO (la empresa simulada de la cuenta): el objeto se validó, se calculó y se firmó como siempre, pero nunca llegó a la DIAN ni tiene validez. Un objeto real no lleva esta propiedad.
 	Simulated *bool `json:"simulated,omitempty"`
-	// `processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`.
+	// `processing`: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta).
 	Status *string `json:"status,omitempty"`
 	Number NullableString `json:"number,omitempty"`
 	Prefix NullableString `json:"prefix,omitempty"`

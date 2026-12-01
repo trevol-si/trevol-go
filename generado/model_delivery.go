@@ -17,7 +17,7 @@ import (
 // checks if the Delivery type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Delivery{}
 
-// Delivery Con la versión 2026-10-22, el PDF, el ZIP y el correo se hacen en segundo plano después del 201: casi siempre llegan `pending` y se completan en segundos (GET o el evento `….delivered`). Si pides …/pdf o …/zip antes, se generan al momento. Con la 2026-10-21 se hacen antes del 201, como en la fase 1.
+// Delivery El PDF, el ZIP y el correo se hacen en segundo plano después del 201: casi siempre llegan `pending` y se completan en segundos (GET o el evento `….delivered`). Si pides …/pdf o …/zip antes, se generan al momento.
 type Delivery struct {
 	// null si el documento no está `accepted`; `completed` con PDF, ZIP y un correo en estado final (sent, skipped, failed, bounced o complained).
 	Status NullableString `json:"status,omitempty"`

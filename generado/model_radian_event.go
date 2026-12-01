@@ -23,7 +23,7 @@ type RadianEvent struct {
 	Id *string `json:"id,omitempty"`
 	Object *string `json:"object,omitempty"`
 	Environment *string `json:"environment,omitempty"`
-	// `validating`: la DIAN respondió 98 («en proceso de validación»); no es un error, responde 202 en las dos versiones y Trevol solo consulta (el 98 significa «no reenvíes»). `processing`: solo en la 2026-10-22, un envío en duda o el evento anterior que aún no aparece: Trevol lo sigue resolviendo. `error` incluye el envío en duda de la 2026-10-21.
+	// `validating`: la DIAN respondió 98 («en proceso de validación»); no es un error, responde 202 y Trevol solo consulta (el 98 significa «no reenvíes»). `processing`: un envío en duda o el evento anterior que aún no aparece: Trevol lo sigue resolviendo.
 	Status *string `json:"status,omitempty"`
 	EventCode *string `json:"event_code,omitempty"`
 	Number NullableString `json:"number,omitempty"`

@@ -24,7 +24,7 @@ type Payroll struct {
 	Id *string `json:"id,omitempty"`
 	Object *string `json:"object,omitempty"`
 	Environment *string `json:"environment,omitempty"`
-	// `validating`: el set de pruebas de la DIAN (habilitación) recibió la nómina y todavía la valida; no es un error, responde 202 en las dos versiones y Trevol solo consulta (nunca reenvía). `processing`: solo en la versión 2026-10-22, la DIAN no contestó y Trevol sigue resolviendo el documento.
+	// `validating`: el set de pruebas de la DIAN (habilitación) recibió la nómina y todavía la valida; no es un error, responde 202 y Trevol solo consulta (nunca reenvía). `processing`: la DIAN no contestó y Trevol sigue resolviendo el documento.
 	Status *string `json:"status,omitempty"`
 	Number NullableString `json:"number,omitempty"`
 	Prefix NullableString `json:"prefix,omitempty"`
