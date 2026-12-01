@@ -48866,11 +48866,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -49684,11 +49684,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -49769,11 +49769,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -49924,11 +49924,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -50034,11 +50034,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -62801,11 +62801,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -62924,11 +62924,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
@@ -63034,11 +63034,11 @@
      "vat": {
       "oneOf": [
        {
-        "type": "number"
-       },
-       {
         "type": "string",
         "pattern": "^\\d{1,3}(\\.\\d{1,2})?$"
+       },
+       {
+        "type": "number"
        }
       ],
       "description": "Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`."
