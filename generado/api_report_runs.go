@@ -48,7 +48,7 @@ func (r ApiCreateReportRunRequest) Execute() (*ReportRun, *http.Response, error)
 /*
 CreateReportRun Pedir un reporte asíncrono (periodos grandes)
 
-El archivo de `GET /v1/reports/documents`, generado en segundo plano: hasta 366 días y 250.000 documentos. `202` con el `report_run`; cuando esté listo llega `report.ready` (o `report.failed`) y el archivo se pide con `GET /v1/report_runs/{id}/file` (dura 24 horas). Exige `Idempotency-Key`. Cualquier llave; no se cobra. Por empresa y ambiente: 2 en curso y 20 en 24 horas (429 con `limit: report_runs`).
+El archivo de `GET /v1/reports/documents`, generado en segundo plano: hasta 366 días y 250.000 documentos. `202` con el `report_run`; cuando esté listo llega `report.ready` (o `report.failed`) y el archivo se pide con `GET /v1/report_runs/{id}/file` (dura 24 horas). `Idempotency-Key` es opcional (con ella, repetir devuelve la misma corrida). Cualquier llave; no se cobra. Por empresa y ambiente: 2 en curso y 20 en 24 horas (429 con `limit: report_runs`).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateReportRunRequest
