@@ -7,7 +7,7 @@ reintentos, errores, paginación, webhooks) vive fuera de esa carpeta.
 |---|---|
 | Generador | OpenAPI Generator 7.26.0 (`go`) |
 | Especificación | `especificacion/openapi.sdk.json` (variante 3.0.3 de `docs/api/openapi.json`, versión de la API 2026-11-28) |
-| sha256 de la especificación | `e83a14f586e710acedb2c4483dc95f014635d3a0f2a3ba5d11d15a1ce0117305` |
+| sha256 de la especificación | `53e58740d017b48aa92d2eb666c042ac28cc618367472b74479f15e0c5cbc50f` |
 | Configuración | `openapi-generator.yaml` |
 
 Regenerar (desde el monorepo de Trevol): `sdks/generar.sh go`. Comprobar que lo del repositorio es lo que sale de la

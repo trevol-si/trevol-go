@@ -19,7 +19,7 @@ var _ MappedNullable = &DianSyncInput{}
 
 // DianSyncInput struct for DianSyncInput
 type DianSyncInput struct {
-	// Desde (incluida). Sin ella, 3 meses antes de hoy.
+	// Desde (incluida), a partir del 2020-01-01. Sin ella, 3 meses antes de hoy.
 	From *string `json:"from,omitempty"`
 	// Hasta (incluida). Sin ella, hoy.
 	To *string `json:"to,omitempty"`
