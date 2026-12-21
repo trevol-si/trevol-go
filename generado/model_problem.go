@@ -31,7 +31,7 @@ type Problem struct {
 	Document *Document `json:"document,omitempty"`
 	// En `external_id_in_use` y `duplicate_document`: el id (con el prefijo de su clase) del recurso que ya existe. En `numbering_request_in_progress`: la solicitud en curso (`nreq_…`). En `duplicate_customer` y `duplicate_product`: el `cus_…` o `prod_…` que ya existe. No viene en un `duplicate_customer` por `document_number` pedido con una llave sin `customers:read` (diría de quién es ese documento).
 	ExistingId *string `json:"existing_id,omitempty"`
-	// En `company_not_enabled` (`missing_legal_representative`, `missing_pin`, `missing_software`, `payroll_not_enabled`), en `numbering_unavailable` (`missing_technical_key`, `no_contingency_numbering`, `no_resolution`, `prefix_in_use`, `resolution_exhausted`, `resolution_expired`, `resolution_not_yet_valid`) y en `invalid_state` al reenviar el correo (`delivery_incomplete`, `delivery_pending`, `email_suppressed`, `no_recipient`, `not_accepted`): por qué. En `permission_denied`: `key_owner_without_access` (la persona responsable de la llave ya no tiene acceso a la empresa, no puede gestionar lo que pide la ruta: webhooks, numeración, talonarios, sincronización con la DIAN o diseños del PDF, o no puede ver el saldo de la cuenta) y `number_paused` (el número de WhatsApp está en pausa hasta que la empresa le asigne una persona responsable). En `file_unavailable` del PDF de la DIAN (`dian_failed`, `not_requested`, `pending`): todavía en camino (reintentable), no se ha pedido (o venció) o la DIAN no tiene ese PDF. En `automatic_mode_unavailable` (`credentials_missing`, `mandate_required`: falta el mandato para integraciones que se acepta en la app, `disabled`) y en `permission_denied` de una ruta que solo existe en producción (`live_mode_required`). En `permission_denied` de una llave de administración: `environment_mismatch` (`Trevol-Environment` no es el ambiente de la llave), `live_mode_required` (el alta de empresas pide una llave de producción) y `scope_list` (una llave con alcance de lista no da de alta empresas; como esa llave no puede tener `companies:write`, lo que llega en la práctica es el 403 con `required_permission: companies:write`). En `logo_invalid` (`animated`, `empty`, `svg_not_supported`, `too_large`, `too_many_pixels`, `too_small`, `unreadable`, `unsupported_format`) y en `permission_denied` del diseño del PDF (`pdf_design_writes_disabled`: el titular no permitió en la app que la API lo cambie). En `permission_denied` de una llave de la empresa simulada: `simulated_not_supported` (eso no existe en el entorno simulado: el adquiriente en la DIAN, RADIAN, el saldo y las recargas, el XML de un documento de la DIAN, el reenvío del correo, el documento equivalente y la nómina; o el entorno simulado está apagado).
+	// En `company_not_enabled` (`missing_legal_representative`, `missing_pin`, `missing_software`, `payroll_not_enabled`), en `numbering_unavailable` (`missing_technical_key`, `no_contingency_numbering`, `no_resolution`, `prefix_in_use`, `resolution_exhausted`, `resolution_expired`, `resolution_not_yet_valid`) y en `invalid_state` al reenviar el correo (`delivery_incomplete`, `delivery_pending`, `email_suppressed`, `no_recipient`, `not_accepted`): por qué. En `permission_denied`: `key_owner_without_access` (la persona responsable de la llave ya no tiene acceso a la empresa, no puede gestionar lo que pide la ruta: webhooks, numeración, talonarios, sincronización con la DIAN o diseños del PDF, no puede editar el catálogo para consultar adquirientes en la DIAN, o no puede ver el saldo de la cuenta) y `number_paused` (el número de WhatsApp está en pausa hasta que la empresa le asigne una persona responsable). En `file_unavailable` del PDF de la DIAN (`dian_failed`, `not_requested`, `pending`): todavía en camino (reintentable), no se ha pedido (o venció) o la DIAN no tiene ese PDF. En `automatic_mode_unavailable` (`credentials_missing`, `mandate_required`: falta el mandato para integraciones que se acepta en la app, `disabled`) y en `permission_denied` de una ruta que solo existe en producción (`live_mode_required`). En `permission_denied` de una llave de administración: `environment_mismatch` (`Trevol-Environment` no es el ambiente de la llave), `live_mode_required` (agregar o eliminar empresas pide una llave de producción), `key_owner_without_access` al eliminar una empresa (la persona responsable de la llave no es titular de la cuenta) y `scope_list` (una llave con alcance de lista no da de alta empresas; como esa llave no puede tener `companies:write`, lo que llega en la práctica es el 403 con `required_permission: companies:write`). En `logo_invalid` (`animated`, `empty`, `svg_not_supported`, `too_large`, `too_many_pixels`, `too_small`, `unreadable`, `unsupported_format`) y en `permission_denied` del diseño del PDF (`pdf_design_writes_disabled`: el titular no permitió en la app que la API lo cambie). En `permission_denied` de una llave de la empresa simulada: `simulated_not_supported` (eso no existe en el entorno simulado: el adquiriente en la DIAN, RADIAN, el saldo y las recargas, el XML de un documento de la DIAN, el reenvío del correo, el documento equivalente y la nómina; o el entorno simulado está apagado).
 	Reason *string `json:"reason,omitempty"`
 	// En `previous_event_pending`: el evento que la DIAN todavía no muestra.
 	Previous *string `json:"previous,omitempty"`
@@ -43,7 +43,7 @@ type Problem struct {
 	BalanceCop *int32 `json:"balance_cop,omitempty"`
 	// En `insufficient_balance` de una operación cobrada: lo que cuesta la operación, en pesos.
 	PriceCop *int32 `json:"price_cop,omitempty"`
-	// En `rate_limited`: qué límite se pasó (`email_resend`: los reenvíos del correo de un documento o de la empresa en el día; `pdf_design`: los cambios de diseño del PDF o del logo seguidos, que no son la ventana de las cabeceras RateLimit). Con una llave de administración: `lecturas` (600 peticiones por minuto de la llave en `/v1/account`), `account_key` (el mismo contador, visto desde una ruta de empresa), `api_keys` (60 llaves de empresa creadas o revocadas por hora) y `account_queries` (60 consultas de documentos o eventos por minuto, sumando las llaves de la cuenta). En `company_limit_reached`: `hour` (20 altas por hora) o `day` (100 por día). `simulated`: un tope del entorno simulado (las peticiones por minuto de tu empresa simulada, sumando sus llaves; las de todas las cuentas en unos segundos o los envíos por hora; o demasiados documentos o webhooks por procesar en tu empresa simulada o en todo el entorno).
+	// En `rate_limited`: qué límite se pasó (`email_resend`: los reenvíos del correo de un documento o de la empresa en el día; `pdf_design`: los cambios de diseño del PDF o del logo seguidos, que no son la ventana de las cabeceras RateLimit; `dian_acquirer` y `dian_acquirer_company`: las consultas de `GET /v1/dian/acquirer` de la llave o de la empresa). Con una llave de administración: `lecturas` (600 peticiones por minuto de la llave en `/v1/account`), `account_key` (el mismo contador, visto desde una ruta de empresa), `api_keys` (60 llaves de empresa creadas o revocadas por hora), `company_deletions` (20 eliminaciones de empresas por hora de la llave) y `account_queries` (60 consultas de documentos o eventos por minuto, sumando las llaves de la cuenta). En `company_limit_reached`: `hour` (20 altas por hora) o `day` (100 por día). `simulated`: un tope del entorno simulado (las peticiones por minuto de tu empresa simulada, sumando sus llaves; las de todas las cuentas en unos segundos o los envíos por hora; o demasiados documentos o webhooks por procesar en tu empresa simulada o en todo el entorno).
 	Limit *string `json:"limit,omitempty"`
 	// En `tacit_acceptance_not_due`: desde cuándo procede la aceptación tácita. `null` si la DIAN todavía no muestra el recibo del bien (032) de la compradora: consulta de nuevo en unos minutos con `GET /v1/invoices/{id}/tacit_acceptance`.
 	AvailableFrom NullableString `json:"available_from,omitempty"`
@@ -53,10 +53,14 @@ type Problem struct {
 	CurrentSoftware *ProblemCurrentSoftware `json:"current_software,omitempty"`
 	// En `duplicate_customer` y `duplicate_product`: si el que ya existe está activo (si no, reactívalo con PATCH). No viene en un `duplicate_customer` por `document_number` pedido con una llave sin `customers:read` (diría de quién es ese documento).
 	ExistingActive *bool `json:"existing_active,omitempty"`
-	// En `permission_denied`: el permiso de la llave que hace falta (buscar clientes por su documento necesita `customers:read`). Con una llave de administración, el permiso que le falta a esa llave (`companies:read`, `companies:write`, `keys:write`, `documents:read`, `documents:write`, `customers:read`).
+	// En `permission_denied`: el permiso de la llave que hace falta (buscar clientes por su documento necesita `customers:read`). Con una llave de administración, el permiso que le falta a esa llave (`companies:read`, `companies:write`, `companies:delete`, `keys:write`, `documents:read`, `documents:write`, `customers:read`).
 	RequiredPermission *string `json:"required_permission,omitempty"`
 	// En `company_exists`: la empresa que ya está en la cuenta con ese NIT.
 	Company *AccountCompany `json:"company,omitempty"`
+	// En `company_busy` al eliminar una empresa: qué está en curso. Puede venir vacía si otra operación la tenía ocupada en ese instante.
+	Blockers []AccountCompanyDeletionBlocker `json:"blockers,omitempty"`
+	// En `deletion_outcome_changed`: lo que pasaría ahora al eliminar la empresa.
+	Outcome *string `json:"outcome,omitempty"`
 	// En `pdf_design_invalid`: qué no cabe y en qué tipos de documento.
 	Findings []ProblemFinding `json:"findings,omitempty"`
 	// En `pdf_design_outdated`: la versión actual del diseño.
@@ -885,6 +889,70 @@ func (o *Problem) SetCompany(v AccountCompany) {
 	o.Company = &v
 }
 
+// GetBlockers returns the Blockers field value if set, zero value otherwise.
+func (o *Problem) GetBlockers() []AccountCompanyDeletionBlocker {
+	if o == nil || IsNil(o.Blockers) {
+		var ret []AccountCompanyDeletionBlocker
+		return ret
+	}
+	return o.Blockers
+}
+
+// GetBlockersOk returns a tuple with the Blockers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Problem) GetBlockersOk() ([]AccountCompanyDeletionBlocker, bool) {
+	if o == nil || IsNil(o.Blockers) {
+		return nil, false
+	}
+	return o.Blockers, true
+}
+
+// HasBlockers returns a boolean if a field has been set.
+func (o *Problem) HasBlockers() bool {
+	if o != nil && !IsNil(o.Blockers) {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockers gets a reference to the given []AccountCompanyDeletionBlocker and assigns it to the Blockers field.
+func (o *Problem) SetBlockers(v []AccountCompanyDeletionBlocker) {
+	o.Blockers = v
+}
+
+// GetOutcome returns the Outcome field value if set, zero value otherwise.
+func (o *Problem) GetOutcome() string {
+	if o == nil || IsNil(o.Outcome) {
+		var ret string
+		return ret
+	}
+	return *o.Outcome
+}
+
+// GetOutcomeOk returns a tuple with the Outcome field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Problem) GetOutcomeOk() (*string, bool) {
+	if o == nil || IsNil(o.Outcome) {
+		return nil, false
+	}
+	return o.Outcome, true
+}
+
+// HasOutcome returns a boolean if a field has been set.
+func (o *Problem) HasOutcome() bool {
+	if o != nil && !IsNil(o.Outcome) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutcome gets a reference to the given string and assigns it to the Outcome field.
+func (o *Problem) SetOutcome(v string) {
+	o.Outcome = &v
+}
+
 // GetFindings returns the Findings field value if set, zero value otherwise.
 func (o *Problem) GetFindings() []ProblemFinding {
 	if o == nil || IsNil(o.Findings) {
@@ -1095,6 +1163,12 @@ func (o Problem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Company) {
 		toSerialize["company"] = o.Company
 	}
+	if !IsNil(o.Blockers) {
+		toSerialize["blockers"] = o.Blockers
+	}
+	if !IsNil(o.Outcome) {
+		toSerialize["outcome"] = o.Outcome
+	}
 	if !IsNil(o.Findings) {
 		toSerialize["findings"] = o.Findings
 	}
@@ -1153,6 +1227,8 @@ func (o *Problem) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "existing_active")
 		delete(additionalProperties, "required_permission")
 		delete(additionalProperties, "company")
+		delete(additionalProperties, "blockers")
+		delete(additionalProperties, "outcome")
 		delete(additionalProperties, "findings")
 		delete(additionalProperties, "current_version")
 		delete(additionalProperties, "rows")

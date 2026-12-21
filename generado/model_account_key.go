@@ -25,7 +25,7 @@ type AccountKey struct {
 	Prefix *string `json:"prefix,omitempty"`
 	// `test` (habilitación) con una `tva_test_…`; `live` (producción) con una `tva_live_…`. No cambia.
 	Environment *string `json:"environment,omitempty"`
-	// `companies:read` (ver las empresas y sus llaves), `companies:write` (reservar empresas), `keys:write` (crear y revocar llaves de empresa), `documents:read` (leer documentos y eventos), `documents:write` (emitir; incluye `documents:read`) y `customers:read` (los datos personales de los clientes).
+	// `companies:read` (ver las empresas y sus llaves), `companies:write` (reservar empresas), `companies:delete` (eliminar empresas; ningún otro permiso lo incluye), `keys:write` (crear y revocar llaves de empresa), `documents:read` (leer documentos y eventos), `documents:write` (emitir; incluye `documents:read`) y `customers:read` (los datos personales de los clientes).
 	Permissions []string `json:"permissions,omitempty"`
 	// Las direcciones IP o redes CIDR desde donde sirve; vacía, desde cualquiera.
 	AllowedIps []string `json:"allowed_ips,omitempty"`

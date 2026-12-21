@@ -4,7 +4,7 @@ package generado
 
 import "encoding/json"
 
-const Version = "0.8.0"
+const Version = "0.9.0"
 const APIVersion = "2026-11-28"
 
 // Operacion describe una operación de la API. Reintento: "seguro" (GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez) o "solo_429".
@@ -63,6 +63,7 @@ var Operaciones = []Operacion{
 	{"createSupportDocumentAdjustment", "POST", "/support_document_adjustments", "SupportDocumentAdjustments", true, "seguro", "", "api_o_administracion"},
 	{"createWebhookEndpoint", "POST", "/webhook_endpoints", "WebhookEndpoints", false, "solo_429", "", "api_o_administracion"},
 	{"deactivatePaperNumberingRange", "POST", "/paper_numbering_ranges/{id}/deactivate", "PaperNumberingRanges", false, "solo_429", "", "api_o_administracion"},
+	{"deleteAccountCompany", "DELETE", "/account/companies/{id}", "Account", false, "solo_429", "", "administracion"},
 	{"deleteCompanyLogo", "DELETE", "/company/logo", "CompanySettings", false, "solo_429", "", "api_o_administracion"},
 	{"deleteWebhookEndpoint", "DELETE", "/webhook_endpoints/{id}", "WebhookEndpoints", false, "solo_429", "", "api_o_administracion"},
 	{"downloadCreditNoteDianResponse", "GET", "/credit_notes/{id}/dian_response", "CreditNotes", false, "seguro", "xml", "api_o_administracion"},
@@ -137,6 +138,7 @@ var Operaciones = []Operacion{
 	{"listWebhookEndpointDeliveries", "GET", "/webhook_endpoints/{id}/deliveries", "WebhookEndpoints", false, "seguro", "", "api_o_administracion"},
 	{"listWebhookEndpoints", "GET", "/webhook_endpoints", "WebhookEndpoints", false, "seguro", "", "api_o_administracion"},
 	{"markNumberingRequestSubmitted", "POST", "/numbering_requests/{id}/submitted", "NumberingRequests", false, "solo_429", "", "api_o_administracion"},
+	{"previewAccountCompanyDeletion", "GET", "/account/companies/{id}/deletion", "Account", false, "seguro", "", "administracion"},
 	{"previewCreditNote", "POST", "/credit_notes/preview", "CreditNotes", false, "seguro", "", "api_o_administracion"},
 	{"previewDebitNote", "POST", "/debit_notes/preview", "DebitNotes", false, "seguro", "", "api_o_administracion"},
 	{"previewEquivalentDocument", "POST", "/equivalent_documents/preview", "EquivalentDocuments", false, "seguro", "", "api_o_administracion"},
@@ -239,6 +241,7 @@ var ClasePorCode = map[string]string{
 	"duplicate_customer": "ConflictError",
 	"duplicate_product": "ConflictError",
 	"company_busy": "ConflictError",
+	"deletion_outcome_changed": "ConflictError",
 	"confirmation_required": "ConflictError",
 	"numbering_request_in_progress": "ConflictError",
 	"range_protected": "ConflictError",

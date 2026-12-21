@@ -333,7 +333,7 @@ func TestCadaOperacionDeLaTablaLlevaLasCabecerasQueLeTocan(t *testing.T) {
 			sinCabecerasDeEmpresa(t, p)
 		}
 	}
-	if llaves["administracion"] != 10 || llaves["ninguna"] != 1 || llaves["api_o_administracion"] != len(generado.Operaciones)-11 {
+	if llaves["administracion"] != 12 || llaves["ninguna"] != 1 || llaves["api_o_administracion"] != len(generado.Operaciones)-13 {
 		t.Errorf("la tabla cambió: %v", llaves)
 	}
 }
@@ -413,6 +413,7 @@ func TestLasListasDeLaCuentaSirvenConPaginate(t *testing.T) {
 		t.Fatal("falta AccountAPI")
 	}
 	for _, m := range []string{"RetrieveAccount", "ListAccountCompanies", "CreateAccountCompany", "RetrieveAccountCompany",
+		"PreviewAccountCompanyDeletion", "DeleteAccountCompany",
 		"ListAccountCompanyApiKeys", "CreateAccountCompanyApiKey", "RevokeAccountCompanyApiKey", "ListAccountDianDocuments",
 		"ListAccountRadianEvents", "ListAccountRequests"} {
 		if !tieneMetodo(c.APIClient, "AccountAPI", m) {

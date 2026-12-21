@@ -26,7 +26,7 @@ func operaciones(t *testing.T) []string {
 	if err := json.Unmarshal(crudo, &d); err != nil {
 		t.Fatal(err)
 	}
-	if len(d.Fragmentos) != 187 { // 0.4.0: + 19; 0.6.0: + 2 (el PDF de la DIAN); 0.8.0: + 7 (los atajos de la factura y de RADIAN)
+	if len(d.Fragmentos) != 189 { // 0.4.0: + 19; 0.6.0: + 2 (el PDF de la DIAN); 0.8.0: + 7 (los atajos de la factura y de RADIAN); 0.9.0: + 2 (eliminar una empresa)
 		t.Fatalf("hay %d operaciones", len(d.Fragmentos))
 	}
 	var ops []string
@@ -62,7 +62,7 @@ func operacionesDeCuenta(t *testing.T) map[string]bool {
 			deCuenta[o.OperationID] = true
 		}
 	}
-	if len(deCuenta) != 10 {
+	if len(deCuenta) != 12 {
 		t.Fatalf("hay %d operaciones de /v1/account", len(deCuenta))
 	}
 	return deCuenta

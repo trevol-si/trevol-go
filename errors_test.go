@@ -53,8 +53,8 @@ func TestCadaCodeVaASuClaseATravesDeUnMetodoGenerado(t *testing.T) {
 			})
 		}
 	}
-	if total != 49 { // 43 + los 6 del diseño del PDF (0.4.0)
-		t.Errorf("hay %d codes, esperados 49", total)
+	if total != 50 { // 43 + los 6 del diseño del PDF (0.4.0) + deletion_outcome_changed (0.9.0)
+		t.Errorf("hay %d codes, esperados 50", total)
 	}
 }
 

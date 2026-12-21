@@ -29,7 +29,7 @@ type PayrollEmployee struct {
 	// Solo dígitos, sin puntos ni comas ni espacios.
 	DocumentNumber string `json:"document_number"`
 	FirstSurname string `json:"first_surname"`
-	// Obligatorio (NIE047): la DIAN lo exige aunque la base no.
+	// Obligatorio (NIE047). Si el trabajador no tiene segundo apellido, envía \"\": la DIAN acepta el valor vacío.
 	SecondSurname string `json:"second_surname"`
 	FirstName string `json:"first_name"`
 	OtherNames *string `json:"other_names,omitempty"`

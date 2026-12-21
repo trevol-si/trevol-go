@@ -48,7 +48,7 @@ func (r ApiCreateAccountCompanyRequest) Execute() (*AccountCompany, *http.Respon
 /*
 CreateAccountCompany Reservar una empresa
 
-Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). Con `Idempotency-Key` (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).
+Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). Con `Idempotency-Key` (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Si es el NIT de una empresa que se eliminó de la cuenta y quedó archivada, responde 201 con el mismo `id` que tenía: vuelve con su historial, en `pending`, y hay que vincularla de nuevo con la DIAN (una que se borró del todo se reserva como nueva, con otro `id`). Usa una `Idempotency-Key` nueva. Recién eliminada, puede responder 409 `company_busy` (reintentable) unos minutos. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateAccountCompanyRequest
@@ -293,6 +293,204 @@ func (a *AccountAPIService) CreateAccountCompanyApiKeyExecute(r ApiCreateAccount
 	}
 	// body params
 	localVarPostBody = r.accountApiKeyInput
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDeleteAccountCompanyRequest struct {
+	ctx context.Context
+	ApiService *AccountAPIService
+	id string
+	nit *string
+	expectedOutcome *string
+}
+
+// El NIT de la empresa, sin DV ni puntos, para confirmar.
+func (r ApiDeleteAccountCompanyRequest) Nit(nit string) ApiDeleteAccountCompanyRequest {
+	r.nit = &nit
+	return r
+}
+
+// El &#x60;outcome&#x60; que viste en la vista previa. Si ya no es ese, no se elimina nada.
+func (r ApiDeleteAccountCompanyRequest) ExpectedOutcome(expectedOutcome string) ApiDeleteAccountCompanyRequest {
+	r.expectedOutcome = &expectedOutcome
+	return r
+}
+
+func (r ApiDeleteAccountCompanyRequest) Execute() (*AccountCompanyDeletion, *http.Response, error) {
+	return r.ApiService.DeleteAccountCompanyExecute(r)
+}
+
+/*
+DeleteAccountCompany Eliminar una empresa
+
+Elimina una empresa de tu cuenta. Trevol decide el resultado: `deleted` si no hay nada que conservar (se borra todo, sin vuelta atrás) o `archived` si emitió documentos en producción o tiene otro historial (deja de estar disponible en Trevol, pero se conservan sus documentos, XML, PDF, consecutivos y cobros). En los dos casos dejan de servir de inmediato sus llaves, webhooks y conexiones, y se destruyen su certificado y sus credenciales. No cambia nada en la DIAN (el software y los rangos de numeración siguen allá) ni en el saldo de la cuenta. Confírmalo con su NIT en `nit`; con `expected_outcome`, si el resultado sería otro responde 409 `deletion_outcome_changed` y no elimina nada. Con documentos en envío o trámites en curso, 409 `company_busy` (reintentable); uno que quedó con error no lo impide: se conserva como está, con su cobro apartado. Es idempotente: repetirla responde lo mismo, sin `Idempotency-Key`. Para recuperar una `archived`, vuelve a agregar su NIT con `POST /v1/account/companies` y vincúlala de nuevo. Solo con una llave de producción (`tva_live_…`) con `companies:delete`, un permiso que ningún otro incluye, y cuya persona responsable sea titular de la cuenta. Tope: 20 empresas eliminadas por hora por llave (429 con `limit: company_deletions`); los intentos que no eliminan nada no cuentan.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id El `com_…` de la empresa.
+ @return ApiDeleteAccountCompanyRequest
+*/
+func (a *AccountAPIService) DeleteAccountCompany(ctx context.Context, id string) ApiDeleteAccountCompanyRequest {
+	return ApiDeleteAccountCompanyRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return AccountCompanyDeletion
+func (a *AccountAPIService) DeleteAccountCompanyExecute(r ApiDeleteAccountCompanyRequest) (*AccountCompanyDeletion, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AccountCompanyDeletion
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountAPIService.DeleteAccountCompany")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/account/companies/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.nit == nil {
+		return localVarReturnValue, nil, reportError("nit is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "nit", r.nit, "form", "")
+	if r.expectedOutcome != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "expected_outcome", r.expectedOutcome, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/problem+json", "application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1385,6 +1583,172 @@ func (a *AccountAPIService) ListAccountRequestsExecute(r ApiListAccountRequestsR
 	if r.createdTo != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "created_to", r.createdTo, "form", "")
 	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/problem+json", "application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPreviewAccountCompanyDeletionRequest struct {
+	ctx context.Context
+	ApiService *AccountAPIService
+	id string
+}
+
+func (r ApiPreviewAccountCompanyDeletionRequest) Execute() (*AccountCompanyDeletionPreview, *http.Response, error) {
+	return r.ApiService.PreviewAccountCompanyDeletionExecute(r)
+}
+
+/*
+PreviewAccountCompanyDeletion Qué pasaría al eliminar una empresa
+
+La vista previa de `DELETE /v1/account/companies/{id}`: si la empresa se borraría del todo (`outcome: deleted`) o si saldría de Trevol conservando su historial (`outcome: archived`), por qué (`reasons`) y qué hay que esperar antes (`blockers`). No cambia nada, y el resultado se vuelve a decidir al eliminar. Solo con una llave de producción (`tva_live_…`) con `companies:delete`, un permiso que ningún otro incluye, y cuya persona responsable sea titular de la cuenta.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id El `com_…` de la empresa.
+ @return ApiPreviewAccountCompanyDeletionRequest
+*/
+func (a *AccountAPIService) PreviewAccountCompanyDeletion(ctx context.Context, id string) ApiPreviewAccountCompanyDeletionRequest {
+	return ApiPreviewAccountCompanyDeletionRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return AccountCompanyDeletionPreview
+func (a *AccountAPIService) PreviewAccountCompanyDeletionExecute(r ApiPreviewAccountCompanyDeletionRequest) (*AccountCompanyDeletionPreview, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AccountCompanyDeletionPreview
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountAPIService.PreviewAccountCompanyDeletion")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/account/companies/{id}/deletion"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

@@ -231,6 +231,7 @@
   "/dian/acquirer": {
    "get": {
     "summary": "Datos del adquiriente en la DIAN",
+    "description": "Consulta a la DIAN (con el certificado de producción de la empresa, también con una llave de pruebas) el nombre y el correo registrados para un documento, para completar un cliente nuevo. Pide que la persona responsable de la llave pueda editar el catálogo de la empresa (`catalogo.editar`, como en la app): si no, 403 `permission_denied` con `reason: key_owner_without_access`. Además del límite de las lecturas, tiene un tope propio: 60 consultas cada 10 minutos por llave (`limit: dian_acquirer`) y 120 entre todas las llaves de la empresa (`limit: dian_acquirer_company`); al pasarlo, 429 `rate_limited` con `Retry-After`. Un pedido mal escrito (422) no cuenta para este tope.",
     "parameters": [
      {
       "name": "document_type",
@@ -277,12 +278,27 @@
        }
       }
      },
-     "default": {
-      "description": "Error (application/problem+json)",
+     "403": {
+      "description": "Error (application/problem+json). O la llave es de la empresa simulada y esto no existe en el entorno simulado.",
       "content": {
        "application/problem+json": {
         "schema": {
          "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "simulado": {
+          "summary": "Entorno simulado",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Esto no existe en el entorno simulado: usa una llave de una empresa habilitada ante la DIAN.",
+           "retryable": false,
+           "reason": "simulated_not_supported",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
         }
        }
       },
@@ -304,27 +320,42 @@
        }
       }
      },
-     "403": {
-      "description": "La llave es de la empresa simulada: esto no existe en el entorno simulado.",
+     "429": {
+      "description": "Error (application/problem+json)",
       "content": {
        "application/problem+json": {
         "schema": {
          "$ref": "#/components/schemas/Problem"
-        },
-        "examples": {
-         "simulado": {
-          "summary": "Entorno simulado",
-          "value": {
-           "type": "https://platform.trevol.si/docs/errores#permission_denied",
-           "title": "Sin permiso para esto",
-           "status": 403,
-           "code": "permission_denied",
-           "detail": "Esto no existe en el entorno simulado: usa una llave de una empresa habilitada ante la DIAN.",
-           "retryable": false,
-           "reason": "simulated_not_supported",
-           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
-          }
-         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       },
+       "Retry-After": {
+        "$ref": "#/components/headers/Retry-After"
+       },
+       "RateLimit-Policy": {
+        "$ref": "#/components/headers/RateLimit-Policy"
+       },
+       "RateLimit": {
+        "$ref": "#/components/headers/RateLimit"
+       },
+       "Trevol-Simulated": {
+        "$ref": "#/components/headers/Trevol-Simulated"
+       }
+      }
+     },
+     "default": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
         }
        }
       },
@@ -39179,7 +39210,7 @@
    },
    "post": {
     "summary": "Reservar una empresa",
-    "description": "Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). Con `Idempotency-Key` (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).",
+    "description": "Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). Con `Idempotency-Key` (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Si es el NIT de una empresa que se eliminó de la cuenta y quedó archivada, responde 201 con el mismo `id` que tenía: vuelve con su historial, en `pending`, y hay que vincularla de nuevo con la DIAN (una que se borró del todo se reserva como nueva, con otro `id`). Usa una `Idempotency-Key` nueva. Recién eliminada, puede responder 409 `company_busy` (reintentable) unos minutos. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).",
     "tags": [
      "Llave de administración"
     ],
@@ -39411,6 +39442,19 @@
            },
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
+         },
+         "terminando": {
+          "summary": "La empresa recién eliminada todavía se está limpiando",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#company_busy",
+           "title": "La empresa tiene algo en curso",
+           "status": 409,
+           "code": "company_busy",
+           "detail": "Todavía estamos terminando de eliminar esta empresa. Vuelve a intentarlo en unos minutos.",
+           "retryable": true,
+           "retry_after": 30,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
          }
         }
        }
@@ -39548,7 +39592,716 @@
     "operationId": "createAccountCompany"
    }
   },
+  "/account/companies/{id}/deletion": {
+   "get": {
+    "summary": "Qué pasaría al eliminar una empresa",
+    "description": "La vista previa de `DELETE /v1/account/companies/{id}`: si la empresa se borraría del todo (`outcome: deleted`) o si saldría de Trevol conservando su historial (`outcome: archived`), por qué (`reasons`) y qué hay que esperar antes (`blockers`). No cambia nada, y el resultado se vuelve a decidir al eliminar. Solo con una llave de producción (`tva_live_…`) con `companies:delete`, un permiso que ningún otro incluye, y cuya persona responsable sea titular de la cuenta.",
+    "tags": [
+     "Llave de administración"
+    ],
+    "security": [
+     {
+      "llave_administracion": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "El `com_…` de la empresa."
+     }
+    ],
+    "responses": {
+     "401": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "llave_de_empresa": {
+          "summary": "Una llave tvl_ en /v1/account",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#invalid_api_key",
+           "title": "La llave de la API no es válida",
+           "status": 401,
+           "code": "invalid_api_key",
+           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "llave_revocada": {
+          "summary": "La llave de administración no existe o fue revocada",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#invalid_api_key",
+           "title": "La llave de la API no es válida",
+           "status": 401,
+           "code": "invalid_api_key",
+           "detail": "La llave de administración no es válida o fue revocada.",
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "200": {
+      "description": "Lo que pasaría ahora",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccountCompanyDeletionPreview"
+        },
+        "example": {
+         "object": "company_deletion_preview",
+         "company": "com_3f0c9a1e5b2d4c7f8a6e1d2c3b4a5f60",
+         "nit": "900373427",
+         "outcome": "archived",
+         "can_delete": true,
+         "reasons": [
+          {
+           "code": "issued_documents",
+           "count": 128
+          },
+          {
+           "code": "charges",
+           "count": 128
+          }
+         ],
+         "blockers": []
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "403": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "eliminar_produccion": {
+          "summary": "Una llave de habilitación no elimina empresas",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Solo una llave de administración de producción (tva_live_…) elimina empresas.",
+           "retryable": false,
+           "reason": "live_mode_required",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "no_titular": {
+          "summary": "La persona responsable de la llave ya no es titular de la cuenta",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Solo el titular de la cuenta puede eliminar una empresa, y la persona responsable de esta llave no lo es.",
+           "retryable": false,
+           "reason": "key_owner_without_access",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "sin_permiso_companies_delete": {
+          "summary": "La llave no tiene el permiso",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Esta llave de administración no tiene ese permiso.",
+           "retryable": false,
+           "required_permission": "companies:delete",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "ip": {
+          "summary": "Una IP fuera de la lista de la llave",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Esta llave solo sirve desde sus direcciones IP permitidas.",
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "404": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "empresa": {
+          "summary": "La empresa no es de tu cuenta (o está fuera del alcance de la llave)",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#not_found",
+           "title": "No existe",
+           "status": 404,
+           "code": "not_found",
+           "detail": "No hay una empresa con ese id en esta cuenta.",
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "422": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "parametro": {
+          "summary": "Un parámetro que la ruta no tiene",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#validation_error",
+           "title": "Los datos no son válidos",
+           "status": 422,
+           "code": "validation_error",
+           "detail": "Parámetro desconocido.",
+           "errors": [
+            {
+             "field": "state",
+             "pointer": "/state",
+             "message": "Parámetro desconocido."
+            }
+           ],
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "429": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "lecturas": {
+          "summary": "Más de 600 peticiones por minuto con la llave",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#rate_limited",
+           "title": "Demasiadas peticiones",
+           "status": 429,
+           "code": "rate_limited",
+           "detail": "Muchas consultas seguidas con esta llave de administración.",
+           "retryable": true,
+           "retry_after": 12,
+           "limit": "lecturas",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       },
+       "Retry-After": {
+        "$ref": "#/components/headers/Retry-After"
+       }
+      }
+     },
+     "default": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     }
+    },
+    "operationId": "previewAccountCompanyDeletion"
+   }
+  },
   "/account/companies/{id}": {
+   "delete": {
+    "summary": "Eliminar una empresa",
+    "description": "Elimina una empresa de tu cuenta. Trevol decide el resultado: `deleted` si no hay nada que conservar (se borra todo, sin vuelta atrás) o `archived` si emitió documentos en producción o tiene otro historial (deja de estar disponible en Trevol, pero se conservan sus documentos, XML, PDF, consecutivos y cobros). En los dos casos dejan de servir de inmediato sus llaves, webhooks y conexiones, y se destruyen su certificado y sus credenciales. No cambia nada en la DIAN (el software y los rangos de numeración siguen allá) ni en el saldo de la cuenta. Confírmalo con su NIT en `nit`; con `expected_outcome`, si el resultado sería otro responde 409 `deletion_outcome_changed` y no elimina nada. Con documentos en envío o trámites en curso, 409 `company_busy` (reintentable); uno que quedó con error no lo impide: se conserva como está, con su cobro apartado. Es idempotente: repetirla responde lo mismo, sin `Idempotency-Key`. Para recuperar una `archived`, vuelve a agregar su NIT con `POST /v1/account/companies` y vincúlala de nuevo. Solo con una llave de producción (`tva_live_…`) con `companies:delete`, un permiso que ningún otro incluye, y cuya persona responsable sea titular de la cuenta. Tope: 20 empresas eliminadas por hora por llave (429 con `limit: company_deletions`); los intentos que no eliminan nada no cuentan.",
+    "tags": [
+     "Llave de administración"
+    ],
+    "security": [
+     {
+      "llave_administracion": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "El `com_…` de la empresa."
+     },
+     {
+      "name": "nit",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{5,15}$"
+      },
+      "description": "El NIT de la empresa, sin DV ni puntos, para confirmar.",
+      "required": true
+     },
+     {
+      "name": "expected_outcome",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "deleted",
+        "archived"
+       ]
+      },
+      "description": "El `outcome` que viste en la vista previa. Si ya no es ese, no se elimina nada."
+     }
+    ],
+    "responses": {
+     "401": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "llave_de_empresa": {
+          "summary": "Una llave tvl_ en /v1/account",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#invalid_api_key",
+           "title": "La llave de la API no es válida",
+           "status": 401,
+           "code": "invalid_api_key",
+           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "llave_revocada": {
+          "summary": "La llave de administración no existe o fue revocada",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#invalid_api_key",
+           "title": "La llave de la API no es válida",
+           "status": 401,
+           "code": "invalid_api_key",
+           "detail": "La llave de administración no es válida o fue revocada.",
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "200": {
+      "description": "La empresa eliminada (igual al repetirla)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccountCompanyDeletion"
+        },
+        "example": {
+         "id": "com_3f0c9a1e5b2d4c7f8a6e1d2c3b4a5f60",
+         "object": "company",
+         "deleted": true,
+         "outcome": "archived",
+         "nit": "900373427",
+         "deleted_at": "2026-12-22T10:04:05-05:00"
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "403": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "eliminar_produccion": {
+          "summary": "Una llave de habilitación no elimina empresas",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Solo una llave de administración de producción (tva_live_…) elimina empresas.",
+           "retryable": false,
+           "reason": "live_mode_required",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "no_titular": {
+          "summary": "La persona responsable de la llave ya no es titular de la cuenta",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Solo el titular de la cuenta puede eliminar una empresa, y la persona responsable de esta llave no lo es.",
+           "retryable": false,
+           "reason": "key_owner_without_access",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "sin_permiso_companies_delete": {
+          "summary": "La llave no tiene el permiso",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Esta llave de administración no tiene ese permiso.",
+           "retryable": false,
+           "required_permission": "companies:delete",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "ip": {
+          "summary": "Una IP fuera de la lista de la llave",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#permission_denied",
+           "title": "Sin permiso para esto",
+           "status": 403,
+           "code": "permission_denied",
+           "detail": "Esta llave solo sirve desde sus direcciones IP permitidas.",
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "404": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "empresa": {
+          "summary": "La empresa no es de tu cuenta (o está fuera del alcance de la llave)",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#not_found",
+           "title": "No existe",
+           "status": 404,
+           "code": "not_found",
+           "detail": "No hay una empresa con ese id en esta cuenta.",
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "409": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "ocupada": {
+          "summary": "Hay documentos en envío o trámites en curso",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#company_busy",
+           "title": "La empresa tiene algo en curso",
+           "status": 409,
+           "code": "company_busy",
+           "detail": "Hay documentos en envío o trámites en curso. Espera a que terminen y vuelve a intentarlo.",
+           "retryable": true,
+           "retry_after": 30,
+           "blockers": [
+            {
+             "code": "sending_documents",
+             "count": 1
+            },
+            {
+             "code": "dian_tasks",
+             "count": 1
+            }
+           ],
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "resultado_cambio": {
+          "summary": "El resultado ya no es el de `expected_outcome`",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#deletion_outcome_changed",
+           "title": "Cambió lo que pasaría al eliminarla",
+           "status": 409,
+           "code": "deletion_outcome_changed",
+           "detail": "Lo que pasaría al eliminarla ya no es lo que esperabas (mira `outcome`). No se eliminó nada: revisa la vista previa y vuelve a confirmar.",
+           "retryable": false,
+           "outcome": "archived",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "422": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "otro_nit": {
+          "summary": "El `nit` no es el de la empresa",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#validation_error",
+           "title": "Los datos no son válidos",
+           "status": 422,
+           "code": "validation_error",
+           "detail": "No es el NIT de esta empresa.",
+           "errors": [
+            {
+             "field": "nit",
+             "pointer": "/nit",
+             "message": "No es el NIT de esta empresa."
+            }
+           ],
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "parametro": {
+          "summary": "Un parámetro que la ruta no tiene",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#validation_error",
+           "title": "Los datos no son válidos",
+           "status": 422,
+           "code": "validation_error",
+           "detail": "Parámetro desconocido.",
+           "errors": [
+            {
+             "field": "state",
+             "pointer": "/state",
+             "message": "Parámetro desconocido."
+            }
+           ],
+           "retryable": false,
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     },
+     "429": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        },
+        "examples": {
+         "eliminaciones": {
+          "summary": "Más de 20 eliminaciones en una hora",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#rate_limited",
+           "title": "Demasiadas peticiones",
+           "status": 429,
+           "code": "rate_limited",
+           "detail": "Eliminaste muchas empresas seguidas con esta llave de administración.",
+           "retryable": true,
+           "retry_after": 3600,
+           "limit": "company_deletions",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         },
+         "lecturas": {
+          "summary": "Más de 600 peticiones por minuto con la llave",
+          "value": {
+           "type": "https://platform.trevol.si/docs/errores#rate_limited",
+           "title": "Demasiadas peticiones",
+           "status": 429,
+           "code": "rate_limited",
+           "detail": "Muchas consultas seguidas con esta llave de administración.",
+           "retryable": true,
+           "retry_after": 12,
+           "limit": "lecturas",
+           "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       },
+       "Retry-After": {
+        "$ref": "#/components/headers/Retry-After"
+       }
+      }
+     },
+     "default": {
+      "description": "Error (application/problem+json)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      },
+      "headers": {
+       "Request-Id": {
+        "$ref": "#/components/headers/Request-Id"
+       },
+       "Trevol-Version": {
+        "$ref": "#/components/headers/Trevol-Version"
+       }
+      }
+     }
+    },
+    "operationId": "deleteAccountCompany"
+   },
    "get": {
     "summary": "Una empresa de la cuenta",
     "description": "Una empresa de tu cuenta por su `com_…`. Si no es de tu cuenta, no existe o está fuera del alcance de la llave: 404 (el mismo texto en los tres casos). Pide `companies:read`.",
@@ -50993,7 +51746,7 @@
      },
      "second_surname": {
       "type": "string",
-      "description": "Obligatorio (NIE047): la DIAN lo exige aunque la base no."
+      "description": "Obligatorio (NIE047). Si el trabajador no tiene segundo apellido, envía \"\": la DIAN acepta el valor vacío."
      },
      "first_name": {
       "type": "string"
@@ -60492,6 +61245,7 @@
        "company_limit_reached",
        "company_not_enabled",
        "confirmation_required",
+       "deletion_outcome_changed",
        "dian_rejected",
        "dian_unavailable",
        "duplicate_customer",
@@ -60612,7 +61366,7 @@
        "unreadable",
        "unsupported_format"
       ],
-      "description": "En `company_not_enabled` (`missing_legal_representative`, `missing_pin`, `missing_software`, `payroll_not_enabled`), en `numbering_unavailable` (`missing_technical_key`, `no_contingency_numbering`, `no_resolution`, `prefix_in_use`, `resolution_exhausted`, `resolution_expired`, `resolution_not_yet_valid`) y en `invalid_state` al reenviar el correo (`delivery_incomplete`, `delivery_pending`, `email_suppressed`, `no_recipient`, `not_accepted`): por qué. En `permission_denied`: `key_owner_without_access` (la persona responsable de la llave ya no tiene acceso a la empresa, no puede gestionar lo que pide la ruta: webhooks, numeración, talonarios, sincronización con la DIAN o diseños del PDF, o no puede ver el saldo de la cuenta) y `number_paused` (el número de WhatsApp está en pausa hasta que la empresa le asigne una persona responsable). En `file_unavailable` del PDF de la DIAN (`dian_failed`, `not_requested`, `pending`): todavía en camino (reintentable), no se ha pedido (o venció) o la DIAN no tiene ese PDF. En `automatic_mode_unavailable` (`credentials_missing`, `mandate_required`: falta el mandato para integraciones que se acepta en la app, `disabled`) y en `permission_denied` de una ruta que solo existe en producción (`live_mode_required`). En `permission_denied` de una llave de administración: `environment_mismatch` (`Trevol-Environment` no es el ambiente de la llave), `live_mode_required` (el alta de empresas pide una llave de producción) y `scope_list` (una llave con alcance de lista no da de alta empresas; como esa llave no puede tener `companies:write`, lo que llega en la práctica es el 403 con `required_permission: companies:write`). En `logo_invalid` (`animated`, `empty`, `svg_not_supported`, `too_large`, `too_many_pixels`, `too_small`, `unreadable`, `unsupported_format`) y en `permission_denied` del diseño del PDF (`pdf_design_writes_disabled`: el titular no permitió en la app que la API lo cambie). En `permission_denied` de una llave de la empresa simulada: `simulated_not_supported` (eso no existe en el entorno simulado: el adquiriente en la DIAN, RADIAN, el saldo y las recargas, el XML de un documento de la DIAN, el reenvío del correo, el documento equivalente y la nómina; o el entorno simulado está apagado)."
+      "description": "En `company_not_enabled` (`missing_legal_representative`, `missing_pin`, `missing_software`, `payroll_not_enabled`), en `numbering_unavailable` (`missing_technical_key`, `no_contingency_numbering`, `no_resolution`, `prefix_in_use`, `resolution_exhausted`, `resolution_expired`, `resolution_not_yet_valid`) y en `invalid_state` al reenviar el correo (`delivery_incomplete`, `delivery_pending`, `email_suppressed`, `no_recipient`, `not_accepted`): por qué. En `permission_denied`: `key_owner_without_access` (la persona responsable de la llave ya no tiene acceso a la empresa, no puede gestionar lo que pide la ruta: webhooks, numeración, talonarios, sincronización con la DIAN o diseños del PDF, no puede editar el catálogo para consultar adquirientes en la DIAN, o no puede ver el saldo de la cuenta) y `number_paused` (el número de WhatsApp está en pausa hasta que la empresa le asigne una persona responsable). En `file_unavailable` del PDF de la DIAN (`dian_failed`, `not_requested`, `pending`): todavía en camino (reintentable), no se ha pedido (o venció) o la DIAN no tiene ese PDF. En `automatic_mode_unavailable` (`credentials_missing`, `mandate_required`: falta el mandato para integraciones que se acepta en la app, `disabled`) y en `permission_denied` de una ruta que solo existe en producción (`live_mode_required`). En `permission_denied` de una llave de administración: `environment_mismatch` (`Trevol-Environment` no es el ambiente de la llave), `live_mode_required` (agregar o eliminar empresas pide una llave de producción), `key_owner_without_access` al eliminar una empresa (la persona responsable de la llave no es titular de la cuenta) y `scope_list` (una llave con alcance de lista no da de alta empresas; como esa llave no puede tener `companies:write`, lo que llega en la práctica es el 403 con `required_permission: companies:write`). En `logo_invalid` (`animated`, `empty`, `svg_not_supported`, `too_large`, `too_many_pixels`, `too_small`, `unreadable`, `unsupported_format`) y en `permission_denied` del diseño del PDF (`pdf_design_writes_disabled`: el titular no permitió en la app que la API lo cambie). En `permission_denied` de una llave de la empresa simulada: `simulated_not_supported` (eso no existe en el entorno simulado: el adquiriente en la DIAN, RADIAN, el saldo y las recargas, el XML de un documento de la DIAN, el reenvío del correo, el documento equivalente y la nómina; o el entorno simulado está apagado)."
      },
      "previous": {
       "type": "string",
@@ -60642,7 +61396,7 @@
      },
      "limit": {
       "type": "string",
-      "description": "En `rate_limited`: qué límite se pasó (`email_resend`: los reenvíos del correo de un documento o de la empresa en el día; `pdf_design`: los cambios de diseño del PDF o del logo seguidos, que no son la ventana de las cabeceras RateLimit). Con una llave de administración: `lecturas` (600 peticiones por minuto de la llave en `/v1/account`), `account_key` (el mismo contador, visto desde una ruta de empresa), `api_keys` (60 llaves de empresa creadas o revocadas por hora) y `account_queries` (60 consultas de documentos o eventos por minuto, sumando las llaves de la cuenta). En `company_limit_reached`: `hour` (20 altas por hora) o `day` (100 por día). `simulated`: un tope del entorno simulado (las peticiones por minuto de tu empresa simulada, sumando sus llaves; las de todas las cuentas en unos segundos o los envíos por hora; o demasiados documentos o webhooks por procesar en tu empresa simulada o en todo el entorno)."
+      "description": "En `rate_limited`: qué límite se pasó (`email_resend`: los reenvíos del correo de un documento o de la empresa en el día; `pdf_design`: los cambios de diseño del PDF o del logo seguidos, que no son la ventana de las cabeceras RateLimit; `dian_acquirer` y `dian_acquirer_company`: las consultas de `GET /v1/dian/acquirer` de la llave o de la empresa). Con una llave de administración: `lecturas` (600 peticiones por minuto de la llave en `/v1/account`), `account_key` (el mismo contador, visto desde una ruta de empresa), `api_keys` (60 llaves de empresa creadas o revocadas por hora), `company_deletions` (20 eliminaciones de empresas por hora de la llave) y `account_queries` (60 consultas de documentos o eventos por minuto, sumando las llaves de la cuenta). En `company_limit_reached`: `hour` (20 altas por hora) o `day` (100 por día). `simulated`: un tope del entorno simulado (las peticiones por minuto de tu empresa simulada, sumando sus llaves; las de todas las cuentas en unos segundos o los envíos por hora; o demasiados documentos o webhooks por procesar en tu empresa simulada o en todo el entorno)."
      },
      "available_from": {
       "type": [
@@ -60686,12 +61440,13 @@
       "enum": [
        "companies:read",
        "companies:write",
+       "companies:delete",
        "keys:write",
        "documents:read",
        "documents:write",
        "customers:read"
       ],
-      "description": "En `permission_denied`: el permiso de la llave que hace falta (buscar clientes por su documento necesita `customers:read`). Con una llave de administración, el permiso que le falta a esa llave (`companies:read`, `companies:write`, `keys:write`, `documents:read`, `documents:write`, `customers:read`)."
+      "description": "En `permission_denied`: el permiso de la llave que hace falta (buscar clientes por su documento necesita `customers:read`). Con una llave de administración, el permiso que le falta a esa llave (`companies:read`, `companies:write`, `companies:delete`, `keys:write`, `documents:read`, `documents:write`, `customers:read`)."
      },
      "company": {
       "description": "En `company_exists`: la empresa que ya está en la cuenta con ese NIT.",
@@ -60700,6 +61455,21 @@
         "$ref": "#/components/schemas/AccountCompany"
        }
       ]
+     },
+     "blockers": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AccountCompanyDeletionBlocker"
+      },
+      "description": "En `company_busy` al eliminar una empresa: qué está en curso. Puede venir vacía si otra operación la tenía ocupada en ese instante."
+     },
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "deleted",
+       "archived"
+      ],
+      "description": "En `deletion_outcome_changed`: lo que pasaría ahora al eliminar la empresa."
      },
      "findings": {
       "type": "array",
@@ -63081,13 +63851,14 @@
        "enum": [
         "companies:read",
         "companies:write",
+        "companies:delete",
         "keys:write",
         "documents:read",
         "documents:write",
         "customers:read"
        ]
       },
-      "description": "`companies:read` (ver las empresas y sus llaves), `companies:write` (reservar empresas), `keys:write` (crear y revocar llaves de empresa), `documents:read` (leer documentos y eventos), `documents:write` (emitir; incluye `documents:read`) y `customers:read` (los datos personales de los clientes)."
+      "description": "`companies:read` (ver las empresas y sus llaves), `companies:write` (reservar empresas), `companies:delete` (eliminar empresas; ningún otro permiso lo incluye), `keys:write` (crear y revocar llaves de empresa), `documents:read` (leer documentos y eventos), `documents:write` (emitir; incluye `documents:read`) y `customers:read` (los datos personales de los clientes)."
      },
      "allowed_ips": {
       "type": "array",
@@ -63329,6 +64100,160 @@
       "format": "email",
       "maxLength": 254,
       "description": "El correo de la empresa, para la vinculación en la app (la API no lo devuelve)."
+     }
+    }
+   },
+   "AccountCompanyDeletionReason": {
+    "type": "object",
+    "required": [
+     "code",
+     "count"
+    ],
+    "description": "Algo de la empresa que Trevol tiene que conservar.",
+    "properties": {
+     "code": {
+      "type": "string",
+      "enum": [
+       "issued_documents",
+       "payrolls",
+       "radian_events",
+       "contingency_records",
+       "charges",
+       "received_documents",
+       "authorizations",
+       "large_history"
+      ],
+      "description": "`issued_documents`: documentos emitidos con Trevol en producción; `payrolls`: nómina electrónica; `radian_events`: eventos RADIAN; `contingency_records`: registros de contingencia; `charges`: cobros de la empresa; `received_documents`: documentos que llegaron a su buzón; `authorizations`: autorizaciones que dio; `large_history`: un historial grande."
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   },
+   "AccountCompanyDeletionBlocker": {
+    "type": "object",
+    "required": [
+     "code",
+     "count"
+    ],
+    "description": "Algo en curso que impide eliminar la empresa ahora.",
+    "properties": {
+     "code": {
+      "type": "string",
+      "enum": [
+       "sending_documents",
+       "dian_tasks",
+       "open_charges",
+       "batches",
+       "deliveries",
+       "files"
+      ],
+      "description": "`sending_documents`: documentos en envío; `dian_tasks`: trámites con la DIAN; `open_charges`: cobros de operaciones en curso; `batches`: lotes; `deliveries`: correos o entregas; `files`: archivos en proceso."
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   },
+   "AccountCompanyDeletionPreview": {
+    "type": "object",
+    "description": "Qué pasaría al eliminar la empresa en este momento. No elimina nada.",
+    "required": [
+     "object",
+     "company",
+     "nit",
+     "outcome",
+     "can_delete",
+     "reasons",
+     "blockers"
+    ],
+    "properties": {
+     "object": {
+      "type": "string",
+      "enum": [
+       "company_deletion_preview"
+      ]
+     },
+     "company": {
+      "type": "string",
+      "pattern": "^com_[0-9a-f]{32}$"
+     },
+     "nit": {
+      "type": "string",
+      "description": "El NIT, sin DV: el que confirma la eliminación."
+     },
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "deleted",
+       "archived"
+      ],
+      "description": "`deleted`: se borra todo, sin vuelta atrás; `archived`: sale de Trevol pero se conservan sus documentos emitidos, sus XML y PDF, sus consecutivos y sus cobros."
+     },
+     "can_delete": {
+      "type": "boolean",
+      "description": "false si hay algo en `blockers`: espera y vuelve a consultar."
+     },
+     "reasons": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AccountCompanyDeletionReason"
+      },
+      "description": "Con `archived`, lo que obliga a conservar; con `deleted`, vacía."
+     },
+     "blockers": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AccountCompanyDeletionBlocker"
+      }
+     }
+    }
+   },
+   "AccountCompanyDeletion": {
+    "type": "object",
+    "description": "La empresa eliminada. Al repetir la petición, la misma respuesta.",
+    "required": [
+     "id",
+     "object",
+     "deleted",
+     "outcome",
+     "nit",
+     "deleted_at"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^com_[0-9a-f]{32}$"
+     },
+     "object": {
+      "type": "string",
+      "enum": [
+       "company"
+      ]
+     },
+     "deleted": {
+      "type": "boolean",
+      "enum": [
+       true
+      ]
+     },
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "deleted",
+       "archived"
+      ],
+      "description": "`deleted`: se borró todo; `archived`: salió de Trevol y se conserva su historial."
+     },
+     "nit": {
+      "type": "string",
+      "description": "El NIT, sin DV."
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
      }
     }
    },

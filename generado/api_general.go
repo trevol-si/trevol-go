@@ -239,6 +239,8 @@ func (r ApiRetrieveDianAcquirerRequest) Execute() (*Acquirer, *http.Response, er
 /*
 RetrieveDianAcquirer Datos del adquiriente en la DIAN
 
+Consulta a la DIAN (con el certificado de producción de la empresa, también con una llave de pruebas) el nombre y el correo registrados para un documento, para completar un cliente nuevo. Pide que la persona responsable de la llave pueda editar el catálogo de la empresa (`catalogo.editar`, como en la app): si no, 403 `permission_denied` con `reason: key_owner_without_access`. Además del límite de las lecturas, tiene un tope propio: 60 consultas cada 10 minutos por llave (`limit: dian_acquirer`) y 120 entre todas las llaves de la empresa (`limit: dian_acquirer_company`); al pasarlo, 429 `rate_limited` con `Retry-After`. Un pedido mal escrito (422) no cuenta para este tope.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiRetrieveDianAcquirerRequest
 */
@@ -318,6 +320,17 @@ func (a *GeneralAPIService) RetrieveDianAcquirerExecute(r ApiRetrieveDianAcquire
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v Problem
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
 			var v Problem
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

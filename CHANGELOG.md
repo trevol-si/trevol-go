@@ -3,6 +3,20 @@
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado, [SemVer](https://semver.org/lang/es/): antes
 de la 1.0, un cambio incompatible sube el número menor.
 
+## [0.9.0] — sin publicar
+
+Regenerado con la misma versión `2026-11-28` de la API; 189 operaciones y 70 tipos de evento. Todo es aditivo.
+
+- Eliminar una empresa de la cuenta, con una llave de administración de producción (`tva_live_…`) que tenga el permiso nuevo
+  `companies:delete`:
+  - `previewAccountCompanyDeletion` (`GET /v1/account/companies/{id}/deletion`) dice qué pasaría, sin cambiar nada
+    (`AccountCompanyDeletionPreview`: `outcome`, `can_delete`, `reasons` y `blockers`).
+  - `deleteAccountCompany` (`DELETE /v1/account/companies/{id}`) la elimina: `cliente.AccountAPI.DeleteAccountCompany(ctx, id).Nit(nit).ExpectedOutcome(…)`. `nit` confirma cuál es. Responde
+    `AccountCompanyDeletion`, con `outcome` `deleted` (se borró todo, sin vuelta atrás) o `archived` (se conservan sus documentos).
+    Repetirla responde lo mismo; el SDK solo la reintenta con 429.
+- El código `deletion_outcome_changed` (409) llega como `KindConflict`, igual que `company_busy`.
+- Textos de ayuda al día, y `2026-10-21` sale de la lista de versiones de `Trevol-Version` (la API ya no la atiende).
+
 ## [0.8.0] — 2026-11-30
 
 Regenerado con la API más simple (la misma versión `2026-11-28` de la API, que el SDK sigue fijando en `Trevol-Version`; 187 operaciones

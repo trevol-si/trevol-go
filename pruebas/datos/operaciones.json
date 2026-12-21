@@ -2379,6 +2379,41 @@
   "llave": "api_o_administracion"
  },
  {
+  "operationId": "deleteAccountCompany",
+  "metodo": "DELETE",
+  "ruta": "/account/companies/{id}",
+  "recurso": "Account",
+  "idempotente": false,
+  "reintento": "solo_429",
+  "binario": null,
+  "lista": null,
+  "respuesta": "AccountCompanyDeletion",
+  "cuerpo": null,
+  "cuerpoRequerido": false,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "nit",
+    "en": "query",
+    "requerido": true,
+    "tipo": "string"
+   },
+   {
+    "nombre": "expected_outcome",
+    "en": "query",
+    "requerido": false,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [],
+  "llave": "administracion"
+ },
+ {
   "operationId": "deleteCompanyLogo",
   "metodo": "DELETE",
   "ruta": "/company/logo",
@@ -4985,6 +5020,29 @@
   ],
   "ejemplos": [],
   "llave": "api_o_administracion"
+ },
+ {
+  "operationId": "previewAccountCompanyDeletion",
+  "metodo": "GET",
+  "ruta": "/account/companies/{id}/deletion",
+  "recurso": "Account",
+  "idempotente": false,
+  "reintento": "seguro",
+  "binario": null,
+  "lista": null,
+  "respuesta": "AccountCompanyDeletionPreview",
+  "cuerpo": null,
+  "cuerpoRequerido": false,
+  "parametros": [
+   {
+    "nombre": "id",
+    "en": "path",
+    "requerido": true,
+    "tipo": "string"
+   }
+  ],
+  "ejemplos": [],
+  "llave": "administracion"
  },
  {
   "operationId": "previewCreditNote",
