@@ -21,7 +21,7 @@ var _ MappedNullable = &AccountKey{}
 type AccountKey struct {
 	Id *string `json:"id,omitempty"`
 	Object *string `json:"object,omitempty"`
-	// Los primeros 14 caracteres del token (`tva_live_ab12c`), para reconocerla.
+	// Los primeros caracteres del token (`tva_live_ab12c`), para reconocerla.
 	Prefix *string `json:"prefix,omitempty"`
 	// `test` (habilitación) con una `tva_test_…`; `live` (producción) con una `tva_live_…`. No cambia.
 	Environment *string `json:"environment,omitempty"`

@@ -34,7 +34,7 @@ type AccountApiKey struct {
 	AllowedIps []string `json:"allowed_ips,omitempty"`
 	// La versión de la API de la llave; null si no tiene o si la suya se retiró.
 	ApiVersion NullableString `json:"api_version,omitempty"`
-	// Los primeros 14 caracteres del token (`tvl_test_ab12c`), para reconocerla.
+	// Los primeros caracteres del token (`tvl_test_ab12c`), para reconocerla.
 	Prefix *string `json:"prefix,omitempty"`
 	Status *string `json:"status,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`

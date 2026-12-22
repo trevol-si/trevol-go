@@ -3752,7 +3752,7 @@
            "title": "Sin permiso para esto",
            "status": 403,
            "code": "permission_denied",
-           "detail": "Esto solo existe en producción: usa una llave tvl_live_",
+           "detail": "Esto solo existe en producción: usa una llave de producción",
            "retryable": false,
            "reason": "live_mode_required",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -4547,7 +4547,7 @@
            "title": "Sin permiso para esto",
            "status": 403,
            "code": "permission_denied",
-           "detail": "Esto solo existe en producción: usa una llave tvl_live_",
+           "detail": "Esto solo existe en producción: usa una llave de producción",
            "retryable": false,
            "reason": "live_mode_required",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -38643,7 +38643,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -38930,7 +38930,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -39267,7 +39267,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -39356,7 +39356,7 @@
            "title": "Sin permiso para esto",
            "status": 403,
            "code": "permission_denied",
-           "detail": "Solo una llave de administración de producción (tva_live_…) da de alta empresas: las empresas no son de un ambiente y la de habilitación es para probar.",
+           "detail": "Solo una llave de administración de producción da de alta empresas: las empresas no son de un ambiente y la de habilitación es para probar.",
            "retryable": false,
            "reason": "live_mode_required",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -39631,7 +39631,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -39711,7 +39711,7 @@
            "title": "Sin permiso para esto",
            "status": 403,
            "code": "permission_denied",
-           "detail": "Solo una llave de administración de producción (tva_live_…) elimina empresas.",
+           "detail": "Solo una llave de administración de producción elimina empresas.",
            "retryable": false,
            "reason": "live_mode_required",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -39958,7 +39958,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -40028,7 +40028,7 @@
            "title": "Sin permiso para esto",
            "status": 403,
            "code": "permission_denied",
-           "detail": "Solo una llave de administración de producción (tva_live_…) elimina empresas.",
+           "detail": "Solo una llave de administración de producción elimina empresas.",
            "retryable": false,
            "reason": "live_mode_required",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -40340,7 +40340,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -40654,7 +40654,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -41007,7 +41007,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -41383,7 +41383,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -41741,7 +41741,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -42205,7 +42205,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -42626,7 +42626,7 @@
            "title": "La llave de la API no es válida",
            "status": 401,
            "code": "invalid_api_key",
-           "detail": "Esta ruta pide una llave de administración (tva_test_… o tva_live_…).",
+           "detail": "Esta ruta pide una llave de administración (empieza por tva_).",
            "retryable": false,
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
           }
@@ -63834,7 +63834,7 @@
      },
      "prefix": {
       "type": "string",
-      "description": "Los primeros 14 caracteres del token (`tva_live_ab12c`), para reconocerla."
+      "description": "Los primeros caracteres del token (`tva_live_ab12c`), para reconocerla."
      },
      "environment": {
       "type": "string",
@@ -64366,7 +64366,7 @@
      },
      "prefix": {
       "type": "string",
-      "description": "Los primeros 14 caracteres del token (`tvl_test_ab12c`), para reconocerla."
+      "description": "Los primeros caracteres del token (`tvl_test_ab12c`), para reconocerla."
      },
      "status": {
       "type": "string",
