@@ -222,7 +222,7 @@ func (o *opciones) cabecerasDeEmpresa(cabeceras http.Header, llave, operationID 
 	}
 	if o.clase == KeyTypeAPI && llave == "administracion" {
 		// La API la rechazaría de seguro (401 invalid_api_key): no sale.
-		return nuevoError(KindConfiguration, "Las operaciones de AccountAPI piden una llave de administración (tva_test_… o tva_live_…); "+
+		return nuevoError(KindConfiguration, "Las operaciones de AccountAPI piden una llave de administración (tva_…); "+
 			"una llave tvl_ es de una sola empresa ("+que+" es de /v1/account).")
 	}
 	if o.clase != KeyTypeAccount || llave != "api_o_administracion" {

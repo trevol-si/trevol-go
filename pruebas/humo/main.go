@@ -3,7 +3,7 @@
 //	TREVOL_API_KEY=tvl_test_… go run ./pruebas/humo
 //
 // Lecturas, un preview y un error tipado (validation_error); con TREVOL_HUMO_EMITIR=1 además EMITE una factura en habilitación, espera a que
-// quede final y descarga el PDF. Se NIEGA a correr si la llave no es tvl_test_. TREVOL_BASE_URL (opcional) apunta a otro servidor, p. ej. un
+// quede final y descarga el PDF. Se NIEGA a correr si la llave no es de pruebas (tvl_hab_ o tvl_test_). TREVOL_BASE_URL (opcional) apunta a otro servidor, p. ej. un
 // Prism local.
 package main
 
@@ -28,8 +28,8 @@ import (
 
 func main() {
 	llave := os.Getenv("TREVOL_API_KEY")
-	if !regexp.MustCompile(`^tvl_test_[0-9a-f]{64}$`).MatchString(llave) {
-		fmt.Fprintln(os.Stderr, "humo: me niego a correr si TREVOL_API_KEY no es una llave de PRUEBAS (tvl_test_…). Nunca se prueba con tvl_live_.")
+	if !regexp.MustCompile(`^tvl_(test|hab)_[0-9a-f]{64}$`).MatchString(llave) {
+		fmt.Fprintln(os.Stderr, "humo: me niego a correr si TREVOL_API_KEY no es una llave de PRUEBAS (tvl_hab_… o tvl_test_…). Nunca se prueba con una de producción.")
 		os.Exit(2)
 	}
 	opts := []trevol.Option{trevol.WithEnvironment(trevol.EnvTest)}

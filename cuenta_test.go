@@ -68,7 +68,7 @@ func TestAceptaLasLlavesDeAdministracionYDeduceEntornoYClase(t *testing.T) {
 }
 
 func TestLasLlavesDeAdministracionMalFormadasSonErrorDeConfiguracionSinLaLlave(t *testing.T) {
-	malas := []string{"tva_test_abc", "tva_prod_" + strings.Repeat("c4", 32), "tva_test_" + strings.Repeat("C4", 32),
+	malas := []string{"tva_test_abc", "tva_dev_" + strings.Repeat("c4", 32), "tva_test_" + strings.Repeat("C4", 32),
 		"tva_live_" + strings.Repeat("c4", 33), "tvx_test_" + strings.Repeat("c4", 32), "TVA_TEST_" + strings.Repeat("c4", 32),
 		"tva_" + strings.Repeat("c4", 32)}
 	for _, mala := range malas {
@@ -260,7 +260,7 @@ func TestAccountAPIConUnaLlaveTvlFallaAntesDeLaRed(t *testing.T) {
 	b := nuevoBancoConLlave(t, llaveTest, []any{jsonResp(200, map[string]any{"object": "account_key_info"})}, nil)
 	_, _, err := b.cliente.AccountAPI.RetrieveAccount(context.Background()).Execute()
 	te := comoConfiguracion(t, err)
-	for _, debe := range []string{"AccountAPI", "tva_test_", "tva_live_", "tvl_", "retrieveAccount"} {
+	for _, debe := range []string{"AccountAPI", "(tva_…)", "tvl_", "retrieveAccount"} {
 		if !strings.Contains(te.Error(), debe) {
 			t.Errorf("el mensaje no dice %q: %v", debe, te)
 		}
@@ -309,7 +309,7 @@ func TestCadaOperacionDeLaTablaLlevaLasCabecerasQueLeTocan(t *testing.T) {
 			if llave == llaveTest && op.Llave == "administracion" {
 				// Con una tvl_, una operación de /v1/account no sale: la API la rechazaría con 401.
 				var te *Error
-				if !errors.As(err, &te) || te.Kind != KindConfiguration || !strings.Contains(te.Error(), "tva_test_") ||
+				if !errors.As(err, &te) || te.Kind != KindConfiguration || !strings.Contains(te.Error(), "(tva_…)") ||
 					strings.Contains(err.Error(), llaveTest) {
 					t.Errorf("%s: %v", op.OperationID, err)
 				}

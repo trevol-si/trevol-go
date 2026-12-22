@@ -28,6 +28,10 @@ La llave de la API se crea en la consola de desarrolladores (<https://platform.t
 `TREVOL_API_KEY`. Una llave `tvl_test_…` llama a la habilitación de la DIAN; una `tvl_live_…`, a producción. El SDK deduce el entorno del
 prefijo (`c.Environment`).
 
+Desde la 0.9.0 el SDK acepta también las llaves con los nombres nuevos: `tvl_hab_…` (habilitación) y `tvl_prod_…` (producción), y las de
+administración `tva_hab_…` y `tva_prod_…`. Las que ya tienes (`tvl_test_…`, `tvl_live_…`, `tva_test_…` y `tva_live_…`) siguen sirviendo igual, y
+el entorno sigue siendo `test` o `live` con las dos. Las versiones anteriores del SDK rechazan los nombres nuevos.
+
 ```go
 package main
 
@@ -257,7 +261,7 @@ trevol.NewClient(llave,
   `TREVOL_PRISM_URL=http://127.0.0.1:4010 go test ./pruebas/prism ./pruebas/fragmentos` contra un servidor simulado
   (`npx @stoplight/prism-cli mock pruebas/datos/openapi.json -p 4010`) que valida cada petición contra la especificación, y que además compila y
   corre cada fragmento de código de la documentación.
-- `go run ./pruebas/humo` es la prueba de humo **real** (solo con una llave `tvl_test_`; no emite documentos).
+- `go run ./pruebas/humo` es la prueba de humo **real** (solo con una llave de pruebas, `tvl_hab_` o `tvl_test_`; no emite documentos).
 
 ## Licencia
 

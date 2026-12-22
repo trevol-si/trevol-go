@@ -218,7 +218,7 @@ func TestEntornoDeLaLlaveYMalFormadas(t *testing.T) {
 	if err != nil || c.Environment != EnvLive {
 		t.Fatalf("live: %v %v", c, err)
 	}
-	malas := []string{"tvl_test_abc", "tvl_prod_" + strings.Repeat("a1", 32), "sk_live_" + strings.Repeat("a1", 32), "tvl_test_" + strings.Repeat("A1", 32),
+	malas := []string{"tvl_test_abc", "tvl_dev_" + strings.Repeat("a1", 32), "sk_live_" + strings.Repeat("a1", 32), "tvl_test_" + strings.Repeat("A1", 32),
 		"tvl_test_" + strings.Repeat("a1", 33), "tvl_test_" + strings.Repeat("zz", 32)}
 	for _, mala := range malas {
 		_, err := NewClient(mala)
@@ -229,6 +229,28 @@ func TestEntornoDeLaLlaveYMalFormadas(t *testing.T) {
 		}
 		if strings.Contains(err.Error(), mala) {
 			t.Errorf("el mensaje contiene la llave: %v", err)
+		}
+	}
+}
+
+func TestLosPrefijosNuevosDanElMismoEnvironmentDeSiempre(t *testing.T) {
+	for _, c := range []struct {
+		prefijo string
+		entorno Environment
+		otro    Environment
+		clase   KeyType
+	}{{"tvl_hab_", EnvTest, EnvLive, KeyTypeAPI}, {"tvl_prod_", EnvLive, EnvTest, KeyTypeAPI},
+		{"tva_hab_", EnvTest, EnvLive, KeyTypeAccount}, {"tva_prod_", EnvLive, EnvTest, KeyTypeAccount}} {
+		llave := c.prefijo + strings.Repeat("a1", 32)
+		cl, err := NewClient(llave)
+		if err != nil || cl.Environment != c.entorno || cl.KeyType != c.clase {
+			t.Fatalf("%s: %v %v", c.prefijo, cl, err)
+		}
+		if s := cl.String(); !strings.Contains(s, c.prefijo+"…") || strings.Contains(s, "a1a1") {
+			t.Errorf("String() = %s", s)
+		}
+		if _, err := NewClient(llave, WithEnvironment(c.otro)); err == nil || !strings.Contains(err.Error(), c.prefijo) || strings.Contains(err.Error(), "a1a1") {
+			t.Errorf("%s con el otro entorno: %v", c.prefijo, err)
 		}
 	}
 }

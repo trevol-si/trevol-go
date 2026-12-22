@@ -24,7 +24,7 @@ const (
 )
 
 var (
-	reLlave   = regexp.MustCompile(`^(tvl|tva)_(test|live)_[0-9a-f]{64}$`)
+	reLlave   = regexp.MustCompile(`^(tvl|tva)_(test|live|hab|prod)_[0-9a-f]{64}$`)
 	reEmpresa = regexp.MustCompile(`^com_[0-9a-f]{32}$`)
 )
 
@@ -32,15 +32,24 @@ var (
 func analizarLlave(llave string) (Environment, KeyType, *Error) {
 	m := reLlave.FindStringSubmatch(llave)
 	if m == nil {
-		return "", "", nuevoError(KindConfiguration, "La llave de la API no tiene el formato esperado (tvl_test_…, tvl_live_…, tva_test_… o tva_live_… con 64 "+
-			"caracteres hexadecimales). La de una empresa se crea en https://platform.trevol.si/llaves y la de administración en "+
+		return "", "", nuevoError(KindConfiguration, "La llave de la API no tiene el formato esperado (tvl_hab_…, tvl_prod_…, tva_hab_… o tva_prod_… con 64 "+
+			"caracteres hexadecimales). También sirven las de antes: tvl_test_…, tvl_live_…, tva_test_… y tva_live_…. "+
+			"La de una empresa se crea en https://platform.trevol.si/llaves y la de administración en "+
 			"https://platform.trevol.si/administracion; pásala completa o define TREVOL_API_KEY.")
 	}
 	clase := KeyTypeAPI
 	if m[1] == "tva" {
 		clase = KeyTypeAccount
 	}
-	return Environment(m[2]), clase, nil
+	return entornoDelPrefijo(m[2]), clase, nil
+}
+
+// entornoDelPrefijo: `hab` y `prod` son los nombres nuevos de `test` y `live`; Environment sigue siendo EnvTest o EnvLive.
+func entornoDelPrefijo(p string) Environment {
+	if p == "live" || p == "prod" {
+		return EnvLive
+	}
+	return EnvTest
 }
 
 // validarEmpresa revisa el id de empresa que acompaña a una llave de administración. Ni el mensaje ni el error repiten el valor (por si

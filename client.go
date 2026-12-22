@@ -36,7 +36,8 @@ const (
 // Al imprimirlo (%v, %+v, %#v) nunca sale la llave: solo su prefijo.
 type Client struct {
 	*generado.APIClient
-	// Environment es EnvTest (llave tvl_test_ o tva_test_, habilitación de la DIAN) o EnvLive (tvl_live_ o tva_live_, producción).
+	// Environment es EnvTest (llave tvl_hab_ o tva_hab_, antes tvl_test_ y tva_test_: habilitación de la DIAN) o EnvLive (tvl_prod_ o tva_prod_, antes tvl_live_ y
+	// tva_live_: producción).
 	Environment Environment
 	// KeyType es KeyTypeAPI (tvl_…, la llave de una empresa) o KeyTypeAccount (tva_…, la llave de administración).
 	KeyType KeyType
@@ -145,7 +146,8 @@ func WithEnvironment(e Environment) Option { return func(c *config) { c.entorno 
 func WithHTTPClient(h *http.Client) Option { return func(c *config) { c.http = h } }
 
 // NewClient crea el cliente. Si apiKey está vacía se lee la variable de entorno TREVOL_API_KEY.
-// La llave puede ser de una empresa (tvl_test_…, tvl_live_…) o de administración (tva_test_…, tva_live_…); el entorno sale del prefijo.
+// La llave puede ser de una empresa (tvl_hab_…, tvl_prod_…) o de administración (tva_hab_…, tva_prod_…); el entorno sale del prefijo. Las de
+// antes (tvl_test_…, tvl_live_…, tva_test_…, tva_live_…) siguen sirviendo.
 // Devuelve un *Error de clase KindConfiguration (sin red, y sin la llave en el mensaje) si la llave está mal formada, no coincide con el
 // entorno pedido o WithCompany no aplica.
 func NewClient(apiKey string, opts ...Option) (*Client, error) {

@@ -7,6 +7,9 @@ de la 1.0, un cambio incompatible sube el número menor.
 
 Regenerado con la misma versión `2026-11-28` de la API; 189 operaciones y 70 tipos de evento. Todo es aditivo.
 
+- El SDK acepta las llaves con los nombres nuevos: `tvl_hab_…` y `tva_hab_…` (habilitación) y `tvl_prod_…` y `tva_prod_…` (producción). Las
+  de antes (`_test_` y `_live_`) siguen sirviendo igual, y el entorno (`environment`) sigue siendo `test` o `live`. La 0.8.0 y anteriores
+  rechazan los nombres nuevos: actualiza antes de usar una llave nueva.
 - Eliminar una empresa de la cuenta, con una llave de administración de producción (`tva_live_…`) que tenga el permiso nuevo
   `companies:delete`:
   - `previewAccountCompanyDeletion` (`GET /v1/account/companies/{id}/deletion`) dice qué pasaría, sin cambiar nada
