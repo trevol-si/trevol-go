@@ -6628,7 +6628,7 @@
          "value": {}
         },
         "otros": {
-         "summary": "A otras direcciones (producción, customers:read)",
+         "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
            "contabilidad@ficorp.example",
@@ -8616,7 +8616,7 @@
          "value": {}
         },
         "otros": {
-         "summary": "A otras direcciones (producción, customers:read)",
+         "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
            "contabilidad@ficorp.example",
@@ -10583,7 +10583,7 @@
          "value": {}
         },
         "otros": {
-         "summary": "A otras direcciones (producción, customers:read)",
+         "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
            "contabilidad@ficorp.example",
@@ -16415,7 +16415,7 @@
          "value": {}
         },
         "otros": {
-         "summary": "A otras direcciones (producción, customers:read)",
+         "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
            "contabilidad@ficorp.example",
@@ -18755,7 +18755,7 @@
          "value": {}
         },
         "otros": {
-         "summary": "A otras direcciones (producción, customers:read)",
+         "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
            "contabilidad@ficorp.example",
