@@ -3624,7 +3624,7 @@
    ],
    "post": {
     "summary": "Pedir el PDF de la DIAN de un documento",
-    "description": "Pide el PDF oficial que genera la DIAN de un documento de la empresa de la llave (emitido o recibido): la representación gráfica de la DIAN, la misma que ofrece su portal. Trevol lo pide a la DIAN y puede tardar unos segundos o minutos: responde 202 con el objeto `dian_document_pdf` (`status: pending`), `Location` y `Retry-After`; cuando está listo, bájalo con GET /v1/dian_documents/{id}/pdf (o mira `pdf_status` en el documento). Si ya hay uno en camino o listo, lo devuelve sin pedir otro ni cobrar (200 si ya está listo): repetir la petición es seguro y no necesita `Idempotency-Key`. Se cobra del saldo cuando llega (`dian_document_pdf` en `operation_prices` de GET /v1/balance); si la DIAN no lo entrega, no se cobra. Se guarda 90 días: bajarlo otra vez no se cobra; después vence y pedirlo es un pedido nuevo. Solo producción (con una llave de prueba, 403 `live_mode_required`) y con una llave de escritura. Lo emitido trae los datos personales del cliente: exige el permiso `customers:read` de la llave. Errores: 404 (otra empresa u otro ambiente), 409 `file_unavailable` (sin CUFE: mira `pdf_available`), 402 `insufficient_balance` (no se pidió nada) y 429 con `limit: dian_document_pdf`.",
+    "description": "Pide el PDF oficial que genera la DIAN de un documento de la empresa de la llave (emitido o recibido): la representación gráfica de la DIAN, la misma que ofrece su portal. Trevol lo pide a la DIAN y puede tardar unos segundos o minutos: responde 202 con el objeto `dian_document_pdf` (`status: pending`), `Location` y `Retry-After`; cuando está listo, bájalo con GET /v1/dian_documents/{id}/pdf (o mira `pdf_status` en el documento). Si ya hay uno en camino o listo, lo devuelve sin pedir otro ni cobrar (200 si ya está listo): repetir la petición es seguro y no necesita `Idempotency-Key`. Se cobra del saldo cuando llega (`dian_document_pdf` en `operation_prices` de GET /v1/balance); si la DIAN no lo entrega, no se cobra. Se guarda 90 días: bajarlo otra vez no se cobra; después vence y pedirlo es un pedido nuevo. Con una llave de prueba es el de la habilitación de la DIAN y no se cobra. Pide una llave de escritura. Lo emitido trae los datos personales del cliente: exige el permiso `customers:read` de la llave. Errores: 404 (otra empresa u otro ambiente), 409 `file_unavailable` (sin CUFE: mira `pdf_available`), 402 `insufficient_balance` (no se pidió nada) y 429 con `limit: dian_document_pdf`.",
     "responses": {
      "200": {
       "description": "Ya estaba listo (no se cobra otra vez)",
@@ -3746,7 +3746,7 @@
         },
         "examples": {
          "solo_produccion": {
-          "summary": "Con una llave de prueba",
+          "summary": "Con una empresa del entorno simulado",
           "value": {
            "type": "https://platform.trevol.si/docs/errores#permission_denied",
            "title": "Sin permiso para esto",
@@ -4390,7 +4390,7 @@
   "/dian_syncs": {
    "post": {
     "summary": "Sincronizar con la DIAN",
-    "description": "Ordena una sincronización con la DIAN, como «Sincronizar con la DIAN» en la app: el listado del portal de la DIAN (lo EMITIDO y, con `direction: all`, también lo RECIBIDO), sus XML, las resoluciones de numeración, los clientes y los productos. Trae lo de producción: solo con una llave `tvl_live_` de escritura (una de prueba recibe 403 `permission_denied` con `reason: live_mode_required`). `Idempotency-Key` es opcional: con ella, repetir con la misma clave devuelve la MISMA sincronización; sin ella, mientras haya una en curso, repetir responde 409 `company_busy` con su `existing_id`. Responde 202 con el objeto `dian_sync`, `Location` y `Retry-After`; la sincronización toma minutos (las de años de facturas, más): el resultado llega por webhook (`dian_sync.completed` o `dian_sync.failed`) y con `GET /v1/dian_syncs/{id}`. `from` y `to` (AAAA-MM-DD): cualquier rango de hasta un año (366 días) que termine a más tardar hoy (sin `from`, los últimos 3 meses; sin `to`, hoy); para traer la historia de una empresa, pide varias, una después de otra. Antes de 2015 la DIAN no tiene facturas electrónicas: un `from` anterior empieza el 2015-01-01. Lo que ya se trajo no se borra. 409 `company_busy` (reintentable, con `existing_id` si es otra sincronización) si la empresa ya tiene una en curso u otro trámite con la DIAN; 422 `company_not_enabled` o `certificate_problem` si la empresa no puede entrar al portal; 429 `rate_limited` (`limit: dian_syncs`) con topes técnicos contra bucles: más de 60 por empresa en 24 horas, más de 60 por cuenta de Trevol en una hora, o si ya hay una sincronización de la API en curso (una a la vez en todo Trevol; el `Retry-After` dice cuándo). **Se cobra del saldo** (solo en producción) el precio de `operation_prices` en `GET /v1/balance` (0 = gratis): se aparta al crearla, se cobra si termina bien y se devuelve si falla. Sin saldo: 402 `insufficient_balance` (con `balance_cop` y `price_cop`) y no se crea nada; la misma `Idempotency-Key` sirve después de recargar.",
+    "description": "Ordena una sincronización con la DIAN, como «Sincronizar con la DIAN» en la app: el listado del portal de la DIAN (lo EMITIDO y, con `direction: all`, también lo RECIBIDO), sus XML, las resoluciones de numeración, los clientes y los productos. Trae lo del ambiente de la llave, que debe ser de escritura: con una de producción, lo de producción; con una de prueba, lo de la habilitación de la DIAN, sin cobrar y sin leer las resoluciones de numeración. `Idempotency-Key` es opcional: con ella, repetir con la misma clave devuelve la MISMA sincronización; sin ella, mientras haya una en curso, repetir responde 409 `company_busy` con su `existing_id`. Responde 202 con el objeto `dian_sync`, `Location` y `Retry-After`; la sincronización toma minutos (las de años de facturas, más): el resultado llega por webhook (`dian_sync.completed` o `dian_sync.failed`) y con `GET /v1/dian_syncs/{id}`. `from` y `to` (AAAA-MM-DD): cualquier rango de hasta un año (366 días) que termine a más tardar hoy (sin `from`, los últimos 3 meses; sin `to`, hoy); para traer la historia de una empresa, pide varias, una después de otra. Antes de 2015 la DIAN no tiene facturas electrónicas: un `from` anterior empieza el 2015-01-01. Lo que ya se trajo no se borra. 409 `company_busy` (reintentable, con `existing_id` si es otra sincronización) si la empresa ya tiene una en curso u otro trámite con la DIAN; 422 `company_not_enabled` o `certificate_problem` si la empresa no puede entrar al portal; 429 `rate_limited` (`limit: dian_syncs`) con topes técnicos contra bucles: más de 60 por empresa en 24 horas, más de 60 por cuenta de Trevol en una hora, o si ya hay una sincronización de la API en curso (una a la vez en todo Trevol; el `Retry-After` dice cuándo). Las de prueba y las de producción se cuentan aparte. **Se cobra del saldo** (solo en producción) el precio de `operation_prices` en `GET /v1/balance` (0 = gratis): se aparta al crearla, se cobra si termina bien y se devuelve si falla. Sin saldo: 402 `insufficient_balance` (con `balance_cop` y `price_cop`) y no se crea nada; la misma `Idempotency-Key` sirve después de recargar.",
     "parameters": [
      {
       "name": "Idempotency-Key",
@@ -4541,7 +4541,7 @@
         },
         "examples": {
          "solo_produccion": {
-          "summary": "Con una llave de prueba",
+          "summary": "Con una empresa del entorno simulado",
           "value": {
            "type": "https://platform.trevol.si/docs/errores#permission_denied",
            "title": "Sin permiso para esto",
@@ -4724,7 +4724,7 @@
    },
    "get": {
     "summary": "Listar las sincronizaciones",
-    "description": "Las sincronizaciones con la DIAN de la empresa de la llave (también las que se arrancaron en la app), de la más nueva a la más vieja. Filtro `status` (`running`, `completed`, `failed`); paginación por cursor: `limit` (1 a 100, 20 por defecto) y `starting_after` (el `id` de la última que tienes). Son de producción: con una llave de prueba la lista viene vacía.",
+    "description": "Las sincronizaciones con la DIAN de la empresa y el ambiente de la llave (en producción, también las que se arrancaron en la app), de la más nueva a la más vieja. Filtro `status` (`running`, `completed`, `failed`); paginación por cursor: `limit` (1 a 100, 20 por defecto) y `starting_after` (el `id` de la última que tienes).",
     "parameters": [
      {
       "name": "limit",
@@ -4992,7 +4992,7 @@
    ],
    "get": {
     "summary": "Una sincronización",
-    "description": "Una sincronización por su `id` (`dsync_…`): en qué paso va (`step`), cuánto trajo (`counts`: lo emitido y lo recibido por separado) y, si falló, un `error` con un código (`dian_unavailable`, `certificate_problem` o `internal_error`) y un texto fijo. 404 si es de otra empresa (o con una llave de prueba).",
+    "description": "Una sincronización por su `id` (`dsync_…`): en qué paso va (`step`), cuánto trajo (`counts`: lo emitido y lo recibido por separado) y, si falló, un `error` con un código (`dian_unavailable`, `certificate_problem` o `internal_error`) y un texto fijo. 404 si es de otra empresa o de otro ambiente.",
     "responses": {
      "200": {
       "description": "La sincronización",
@@ -25831,7 +25831,7 @@
   "/radian_events/tacit_acceptance": {
    "get": {
     "summary": "¿Procede ya la aceptación tácita (034) de esta factura? (por CUFE)",
-    "description": "Lo mismo que `GET /v1/invoices/{id}/tacit_acceptance`, pero por el CUFE de la factura propia: sirve también para las facturas que no se emitieron con Trevol (emitidas antes, con otro software, y traídas por la sincronización con la DIAN; la sincronización trae las de producción). Consulta GetStatusEvent y aplica la regla de los 3 días hábiles; no envía nada. `invoice_id` solo sale si la factura es de Trevol. 404 si el CUFE no es de una factura propia de la empresa y el ambiente de la llave; 422 si falta `cufe` o la factura no admite el 034 (de contado, una nota, a consumidor final, sin el XML leído por la sincronización…); 429 con más de 30 consultas por minuto por llave (el mismo límite de la otra consulta); 503 si la DIAN no contesta (reintentable).",
+    "description": "Lo mismo que `GET /v1/invoices/{id}/tacit_acceptance`, pero por el CUFE de la factura propia: sirve también para las facturas que no se emitieron con Trevol (emitidas antes, con otro software, y traídas por la sincronización con la DIAN; la sincronización trae las del ambiente de la llave). Consulta GetStatusEvent y aplica la regla de los 3 días hábiles; no envía nada. `invoice_id` solo sale si la factura es de Trevol. 404 si el CUFE no es de una factura propia de la empresa y el ambiente de la llave; 422 si falta `cufe` o la factura no admite el 034 (de contado, una nota, a consumidor final, sin el XML leído por la sincronización…); 429 con más de 30 consultas por minuto por llave (el mismo límite de la otra consulta); 503 si la DIAN no contesta (reintentable).",
     "parameters": [
      {
       "name": "cufe",
@@ -58343,7 +58343,7 @@
         "report.failed"
        ]
       },
-      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `dian_sync.completed`, `dian_sync.failed`. `webhook.test` no se suscribe."
+      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`. `webhook.test` no se suscribe."
      },
      "catalog_version": {
       "type": "integer",
@@ -58531,7 +58531,7 @@
         "report.failed"
        ]
       },
-      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `dian_sync.completed`, `dian_sync.failed`. `webhook.test` no se suscribe."
+      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`. `webhook.test` no se suscribe."
      },
      "follow_latest_catalog": {
       "type": "boolean",
@@ -58637,7 +58637,7 @@
         "report.failed"
        ]
       },
-      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `dian_sync.completed`, `dian_sync.failed`. `webhook.test` no se suscribe."
+      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`. `webhook.test` no se suscribe."
      },
      "follow_latest_catalog": {
       "type": "boolean",
@@ -60511,7 +60511,7 @@
      },
      "pdf_available": {
       "type": "boolean",
-      "description": "Si se le puede pedir a la DIAN el PDF oficial del documento con POST /v1/dian_documents/{id}/pdf: solo en producción, con CUFE y verificado por la DIAN. En lo emitido, además, si la llave tiene el permiso customers:read."
+      "description": "Si se le puede pedir a la DIAN el PDF oficial del documento con POST /v1/dian_documents/{id}/pdf: con CUFE y verificado por la DIAN. En lo emitido, además, si la llave tiene el permiso customers:read."
      },
      "pdf_status": {
       "type": "string",
@@ -60557,7 +60557,8 @@
      "environment": {
       "type": "string",
       "enum": [
-       "live"
+       "live",
+       "test"
       ]
      },
      "status": {
@@ -60967,7 +60968,7 @@
      },
      "pdf_available": {
       "type": "boolean",
-      "description": "Si se le puede pedir el PDF oficial de la DIAN con POST /v1/dian_documents/{id}/pdf (además, solo en producción)."
+      "description": "Si se le puede pedir el PDF oficial de la DIAN con POST /v1/dian_documents/{id}/pdf."
      }
     }
    },
@@ -61086,7 +61087,8 @@
      "environment": {
       "type": "string",
       "enum": [
-       "live"
+       "live",
+       "test"
       ]
      },
      "status": {

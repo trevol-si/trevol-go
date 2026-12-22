@@ -38,7 +38,7 @@ type DianDocumentEventData struct {
 	Source *string `json:"source,omitempty"`
 	// Si se le puede pedir el XML a la DIAN con GET /v1/dian_documents/{id}/xml (tiene CUFE y la DIAN lo verificó).
 	XmlAvailable *bool `json:"xml_available,omitempty"`
-	// Si se le puede pedir el PDF oficial de la DIAN con POST /v1/dian_documents/{id}/pdf (además, solo en producción).
+	// Si se le puede pedir el PDF oficial de la DIAN con POST /v1/dian_documents/{id}/pdf.
 	PdfAvailable *bool `json:"pdf_available,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

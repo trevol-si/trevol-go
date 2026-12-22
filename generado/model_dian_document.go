@@ -48,7 +48,7 @@ type DianDocument struct {
 	Source *string `json:"source,omitempty"`
 	// Si se le puede pedir el XML a la DIAN con GET /v1/dian_documents/{id}/xml (tiene CUFE y la DIAN lo verificó; Trevol no lo guarda). En lo emitido, además, si la llave tiene el permiso customers:read (su XML trae los datos personales del cliente).
 	XmlAvailable *bool `json:"xml_available,omitempty"`
-	// Si se le puede pedir a la DIAN el PDF oficial del documento con POST /v1/dian_documents/{id}/pdf: solo en producción, con CUFE y verificado por la DIAN. En lo emitido, además, si la llave tiene el permiso customers:read.
+	// Si se le puede pedir a la DIAN el PDF oficial del documento con POST /v1/dian_documents/{id}/pdf: con CUFE y verificado por la DIAN. En lo emitido, además, si la llave tiene el permiso customers:read.
 	PdfAvailable *bool `json:"pdf_available,omitempty"`
 	// Cómo va el PDF de la DIAN: `not_requested` (nunca se pidió, o el que se pidió venció a los 90 días), `pending` (Trevol lo está pidiendo a la DIAN), `ready` (se baja con GET /v1/dian_documents/{id}/pdf) o `failed` (la DIAN no lo entregó; no se cobró: se puede pedir otra vez).
 	PdfStatus *DianDocumentPdfState `json:"pdf_status,omitempty"`
