@@ -98,7 +98,7 @@
   },
   {
    "name": "Numeración de talonario",
-   "description": "La numeración de talonario o de papel que autorizó la DIAN, para transcribir las facturas de papel (contingencia 03) en producción. Registro declarativo: lo que dice la autorización."
+   "description": "La numeración de talonario o de papel que autorizó la DIAN, para transcribir las facturas de papel (contingencia 03). Registro declarativo: lo que dice la autorización. Cada llave ve los de su ambiente."
   },
   {
    "name": "Diseño del PDF",
@@ -6588,7 +6588,7 @@
    ],
    "post": {
     "summary": "Reenviar el correo de una factura",
-    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (`customer.email`); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con `to` (de 1 a 3 direcciones; solo producción y solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
+    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al correo del comprador (`customer.email`), en producción y en habilitación. En habilitación el asunto lleva siempre «[PRUEBA – sin validez legal]». Con `to` (de 1 a 3 direcciones; solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en cada ambiente (cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
     "parameters": [
      {
       "name": "Idempotency-Key",
@@ -6771,7 +6771,7 @@
            "title": "El documento no está en un estado que lo permita",
            "status": 409,
            "code": "invalid_state",
-           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. En producción puedes reenviarlo a otra dirección con `to`.",
+           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. Puedes reenviarlo a otra dirección con `to`.",
            "retryable": false,
            "reason": "email_suppressed",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -8576,7 +8576,7 @@
    ],
    "post": {
     "summary": "Reenviar el correo de una nota crédito",
-    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (`customer.email`); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con `to` (de 1 a 3 direcciones; solo producción y solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
+    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al correo del comprador (`customer.email`), en producción y en habilitación. En habilitación el asunto lleva siempre «[PRUEBA – sin validez legal]». Con `to` (de 1 a 3 direcciones; solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en cada ambiente (cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
     "parameters": [
      {
       "name": "Idempotency-Key",
@@ -8759,7 +8759,7 @@
            "title": "El documento no está en un estado que lo permita",
            "status": 409,
            "code": "invalid_state",
-           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. En producción puedes reenviarlo a otra dirección con `to`.",
+           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. Puedes reenviarlo a otra dirección con `to`.",
            "retryable": false,
            "reason": "email_suppressed",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -10543,7 +10543,7 @@
    ],
    "post": {
     "summary": "Reenviar el correo de una nota débito",
-    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (`customer.email`); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con `to` (de 1 a 3 direcciones; solo producción y solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
+    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al correo del comprador (`customer.email`), en producción y en habilitación. En habilitación el asunto lleva siempre «[PRUEBA – sin validez legal]». Con `to` (de 1 a 3 direcciones; solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en cada ambiente (cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
     "parameters": [
      {
       "name": "Idempotency-Key",
@@ -10726,7 +10726,7 @@
            "title": "El documento no está en un estado que lo permita",
            "status": 409,
            "code": "invalid_state",
-           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. En producción puedes reenviarlo a otra dirección con `to`.",
+           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. Puedes reenviarlo a otra dirección con `to`.",
            "retryable": false,
            "reason": "email_suppressed",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -16375,7 +16375,7 @@
    ],
    "post": {
     "summary": "Reenviar el correo de un documento equivalente",
-    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (`customer.email`); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con `to` (de 1 a 3 direcciones; solo producción y solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
+    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al correo del comprador (`customer.email`), en producción y en habilitación. En habilitación el asunto lleva siempre «[PRUEBA – sin validez legal]». Con `to` (de 1 a 3 direcciones; solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en cada ambiente (cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
     "parameters": [
      {
       "name": "Idempotency-Key",
@@ -16558,7 +16558,7 @@
            "title": "El documento no está en un estado que lo permita",
            "status": 409,
            "code": "invalid_state",
-           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. En producción puedes reenviarlo a otra dirección con `to`.",
+           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. Puedes reenviarlo a otra dirección con `to`.",
            "retryable": false,
            "reason": "email_suppressed",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -18715,7 +18715,7 @@
    ],
    "post": {
     "summary": "Reenviar el correo de una nota de ajuste del documento equivalente",
-    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (`customer.email`); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con `to` (de 1 a 3 direcciones; solo producción y solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
+    "description": "Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al correo del comprador (`customer.email`), en producción y en habilitación. En habilitación el asunto lleva siempre «[PRUEBA – sin validez legal]». Con `to` (de 1 a 3 direcciones; solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.\n\nSolo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en cada ambiente (cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).\n\nCon `Idempotency-Key` (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.",
     "parameters": [
      {
       "name": "Idempotency-Key",
@@ -18898,7 +18898,7 @@
            "title": "El documento no está en un estado que lo permita",
            "status": 409,
            "code": "invalid_state",
-           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. En producción puedes reenviarlo a otra dirección con `to`.",
+           "detail": "Esa dirección rebotó o se quejó de un correo anterior: no le volvemos a escribir. Puedes reenviarlo a otra dirección con `to`.",
            "retryable": false,
            "reason": "email_suppressed",
            "request_id": "req_5b1c5b1c5b1c5b1c5b1c5b1c"
@@ -32675,7 +32675,7 @@
   "/paper_numbering_ranges": {
    "get": {
     "summary": "Las numeraciones de talonario registradas",
-    "description": "Las numeraciones de talonario registradas (también las retiradas con facturas). Solo producción: con una llave de pruebas, vacía.",
+    "description": "Las numeraciones de talonario registradas (también las retiradas con facturas), en el ambiente de la llave.",
     "tags": [
      "Numeración de talonario"
     ],
@@ -32791,7 +32791,7 @@
    },
    "post": {
     "summary": "Registrar una numeración de talonario o de papel",
-    "description": "Registra la numeración de talonario o de papel que autorizó la DIAN, con lo que dice la autorización. Con ella, la factura de papel (03) de producción encuentra su numeración por el prefijo del papel. No se cruza con otra del mismo prefijo; a lo sumo 20 vigentes. Solo producción, llave de escritura e `Idempotency-Key`.",
+    "description": "Registra la numeración de talonario o de papel que autorizó la DIAN, con lo que dice la autorización. Con ella, la factura de papel (03) encuentra su numeración por el prefijo del papel. No se cruza con otra del mismo prefijo; a lo sumo 20 vigentes. Con una llave de pruebas se registra en habilitación; ahí la 03 también acepta la numeración de pruebas sin registrar nada. Llave de escritura e `Idempotency-Key`.",
     "tags": [
      "Numeración de talonario"
     ],
@@ -44441,7 +44441,7 @@
   "numbering.low": {
    "post": {
     "summary": "Evento numbering.low",
-    "description": "A una resolución de numeración le quedan pocos números (≤ 10 % del rango, y otra vez con ≤ 10), contando lo que Trevol emitió Y lo que otro software ya emitió con ella según la DIAN: se evalúa al emitir y al terminar una sincronización o una lectura del portal. Una vez por umbral. Solo producción.",
+    "description": "A una resolución de numeración le quedan pocos números (≤ 10 % del rango, y otra vez con ≤ 10), contando lo que Trevol emitió Y lo que otro software ya emitió con ella según la DIAN: se evalúa al emitir y al terminar una sincronización o una lectura del portal. Una vez por umbral.",
     "tags": [
      "Webhooks"
     ],
@@ -44522,7 +44522,7 @@
   "numbering.expiring": {
    "post": {
     "summary": "Evento numbering.expiring",
-    "description": "Una resolución de numeración vence en 30 y en 7 días. Solo producción.",
+    "description": "Una resolución de numeración vence en 30 y en 7 días.",
     "tags": [
      "Webhooks"
     ],
@@ -57705,7 +57705,7 @@
        "customer",
        "issuer"
       ],
-      "description": "`customer`: el correo del comprador; `custom`: las direcciones de `to`; `issuer`: quien emitió (habilitación)."
+      "description": "`customer`: el correo del comprador; `custom`: las direcciones de `to`; `issuer`: quien emitió (solo en reenvíos de pruebas de antes de diciembre de 2026)."
      },
      "to": {
       "type": [
@@ -57817,7 +57817,7 @@
        "customer",
        "issuer"
       ],
-      "description": "`customer`: el correo del comprador; `custom`: las direcciones de `to`; `issuer`: quien emitió (habilitación)."
+      "description": "`customer`: el correo del comprador; `custom`: las direcciones de `to`; `issuer`: quien emitió (solo en reenvíos de pruebas de antes de diciembre de 2026)."
      },
      "to": {
       "type": [
@@ -57904,7 +57904,7 @@
        "format": "email",
        "maxLength": 254
       },
-      "description": "Opcional. A quién reenviarlo en vez del comprador (1 a 3 direcciones en ASCII; un correo por destinatario; las repetidas, también si solo cambian mayúsculas, se juntan). Solo en producción y con el permiso `customers:read`."
+      "description": "Opcional. A quién reenviarlo en vez del comprador (1 a 3 direcciones en ASCII; un correo por destinatario; las repetidas, también si solo cambian mayúsculas, se juntan). Solo con el permiso `customers:read`. En habilitación el asunto lleva «[PRUEBA – sin validez legal]»."
      }
     }
    },
@@ -58343,7 +58343,7 @@
         "report.failed"
        ]
       },
-      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `numbering.low`, `numbering.expiring`, `dian_sync.completed`, `dian_sync.failed`, `numbering_range.exhausted`. `webhook.test` no se suscribe."
+      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `dian_sync.completed`, `dian_sync.failed`. `webhook.test` no se suscribe."
      },
      "catalog_version": {
       "type": "integer",
@@ -58531,7 +58531,7 @@
         "report.failed"
        ]
       },
-      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `numbering.low`, `numbering.expiring`, `dian_sync.completed`, `dian_sync.failed`, `numbering_range.exhausted`. `webhook.test` no se suscribe."
+      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `dian_sync.completed`, `dian_sync.failed`. `webhook.test` no se suscribe."
      },
      "follow_latest_catalog": {
       "type": "boolean",
@@ -58637,7 +58637,7 @@
         "report.failed"
        ]
       },
-      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `numbering.low`, `numbering.expiring`, `dian_sync.completed`, `dian_sync.failed`, `numbering_range.exhausted`. `webhook.test` no se suscribe."
+      "description": "Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `dian_sync.completed`, `dian_sync.failed`. `webhook.test` no se suscribe."
      },
      "follow_latest_catalog": {
       "type": "boolean",
@@ -59041,7 +59041,7 @@
    },
    "NumberingLowEventData": {
     "type": "object",
-    "description": "`numbering.low` (solo producción): a la resolución le quedan pocos números (10 % del rango, y otra vez con 10 números).",
+    "description": "`numbering.low`: a la resolución le quedan pocos números (10 % del rango, y otra vez con 10 números).",
     "properties": {
      "object": {
       "type": "string",
@@ -59077,7 +59077,7 @@
    },
    "NumberingExpiringEventData": {
     "type": "object",
-    "description": "`numbering.expiring` (solo producción): la resolución vence en 30 y en 7 días.",
+    "description": "`numbering.expiring`: la resolución vence en 30 y en 7 días.",
     "properties": {
      "object": {
       "type": "string",
@@ -66653,7 +66653,7 @@
    },
    "PaperNumberingRange": {
     "type": "object",
-    "description": "Una numeración de talonario o de papel registrada (solo producción).",
+    "description": "Una numeración de talonario o de papel registrada en el ambiente de la llave.",
     "required": [
      "id",
      "object",
@@ -66684,6 +66684,7 @@
      "environment": {
       "type": "string",
       "enum": [
+       "test",
        "live"
       ]
      },
@@ -66721,7 +66722,7 @@
      },
      "verified_in_portal": {
       "type": "boolean",
-      "description": "true si la última lectura del portal de la DIAN trae un rango con ese prefijo y ese número de resolución. Solo informativo."
+      "description": "true si la última lectura del portal de la DIAN trae un rango con ese prefijo y ese número de resolución. Solo informativo; en habilitación, siempre false."
      },
      "created_at": {
       "type": "string",

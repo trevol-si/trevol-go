@@ -19,7 +19,7 @@ var _ MappedNullable = &EmailResendRequest{}
 
 // EmailResendRequest struct for EmailResendRequest
 type EmailResendRequest struct {
-	// Opcional. A quién reenviarlo en vez del comprador (1 a 3 direcciones en ASCII; un correo por destinatario; las repetidas, también si solo cambian mayúsculas, se juntan). Solo en producción y con el permiso `customers:read`.
+	// Opcional. A quién reenviarlo en vez del comprador (1 a 3 direcciones en ASCII; un correo por destinatario; las repetidas, también si solo cambian mayúsculas, se juntan). Solo con el permiso `customers:read`. En habilitación el asunto lleva «[PRUEBA – sin validez legal]».
 	To []string `json:"to,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

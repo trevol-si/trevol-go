@@ -17,7 +17,7 @@ import (
 // checks if the NumberingExpiringEventData type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &NumberingExpiringEventData{}
 
-// NumberingExpiringEventData `numbering.expiring` (solo producción): la resolución vence en 30 y en 7 días.
+// NumberingExpiringEventData `numbering.expiring`: la resolución vence en 30 y en 7 días.
 type NumberingExpiringEventData struct {
 	Object *string `json:"object,omitempty"`
 	// De qué documento es la numeración (la fase 3 avisa también del documento soporte y del POS).

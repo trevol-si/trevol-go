@@ -18,7 +18,7 @@ import (
 // checks if the PaperNumberingRange type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PaperNumberingRange{}
 
-// PaperNumberingRange Una numeración de talonario o de papel registrada (solo producción).
+// PaperNumberingRange Una numeración de talonario o de papel registrada en el ambiente de la llave.
 type PaperNumberingRange struct {
 	Id *string `json:"id,omitempty"`
 	Object *string `json:"object,omitempty"`
@@ -35,7 +35,7 @@ type PaperNumberingRange struct {
 	Remaining *int32 `json:"remaining,omitempty"`
 	// false si se retiró: las facturas de papel nuevas ya no la usan.
 	Active *bool `json:"active,omitempty"`
-	// true si la última lectura del portal de la DIAN trae un rango con ese prefijo y ese número de resolución. Solo informativo.
+	// true si la última lectura del portal de la DIAN trae un rango con ese prefijo y ese número de resolución. Solo informativo; en habilitación, siempre false.
 	VerifiedInPortal *bool `json:"verified_in_portal,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	AdditionalProperties map[string]interface{}

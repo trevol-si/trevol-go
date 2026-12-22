@@ -25,7 +25,7 @@ type EmailResendSummary struct {
 	// El documento (inv_…, cn_…, dn_…, pos_…, posa_…).
 	DocumentId *string `json:"document_id,omitempty"`
 	DocumentObject *string `json:"document_object,omitempty"`
-	// `customer`: el correo del comprador; `custom`: las direcciones de `to`; `issuer`: quien emitió (habilitación).
+	// `customer`: el correo del comprador; `custom`: las direcciones de `to`; `issuer`: quien emitió (solo en reenvíos de pruebas de antes de diciembre de 2026).
 	Recipient *string `json:"recipient,omitempty"`
 	// Las direcciones, enmascaradas (`c***@dominio.co`). null sin el permiso `customers:read`.
 	To []string `json:"to,omitempty"`

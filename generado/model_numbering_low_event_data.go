@@ -17,7 +17,7 @@ import (
 // checks if the NumberingLowEventData type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &NumberingLowEventData{}
 
-// NumberingLowEventData `numbering.low` (solo producción): a la resolución le quedan pocos números (10 % del rango, y otra vez con 10 números).
+// NumberingLowEventData `numbering.low`: a la resolución le quedan pocos números (10 % del rango, y otra vez con 10 números).
 type NumberingLowEventData struct {
 	Object *string `json:"object,omitempty"`
 	// De qué documento es la numeración (la fase 3 avisa también del documento soporte y del POS).
