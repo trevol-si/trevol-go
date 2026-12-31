@@ -6631,8 +6631,8 @@
          "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
-           "contabilidad@ficorp.example",
-           "tesoreria@ficorp.example"
+           "contabilidad@hotelmirador.example",
+           "tesoreria@hotelmirador.example"
           ]
          }
         }
@@ -6655,18 +6655,18 @@
          "document_object": "invoice",
          "recipient": "custom",
          "to": [
-          "c***@ficorp.example",
-          "t***@ficorp.example"
+          "c***@hotelmirador.example",
+          "t***@hotelmirador.example"
          ],
          "status": "sent",
          "deliveries": [
           {
-           "to": "c***@ficorp.example",
+           "to": "c***@hotelmirador.example",
            "status": "sent",
            "detail": null
           },
           {
-           "to": "t***@ficorp.example",
+           "to": "t***@hotelmirador.example",
            "status": "sent",
            "detail": null
           }
@@ -8619,8 +8619,8 @@
          "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
-           "contabilidad@ficorp.example",
-           "tesoreria@ficorp.example"
+           "contabilidad@hotelmirador.example",
+           "tesoreria@hotelmirador.example"
           ]
          }
         }
@@ -8643,18 +8643,18 @@
          "document_object": "credit_note",
          "recipient": "custom",
          "to": [
-          "c***@ficorp.example",
-          "t***@ficorp.example"
+          "c***@hotelmirador.example",
+          "t***@hotelmirador.example"
          ],
          "status": "sent",
          "deliveries": [
           {
-           "to": "c***@ficorp.example",
+           "to": "c***@hotelmirador.example",
            "status": "sent",
            "detail": null
           },
           {
-           "to": "t***@ficorp.example",
+           "to": "t***@hotelmirador.example",
            "status": "sent",
            "detail": null
           }
@@ -10586,8 +10586,8 @@
          "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
-           "contabilidad@ficorp.example",
-           "tesoreria@ficorp.example"
+           "contabilidad@hotelmirador.example",
+           "tesoreria@hotelmirador.example"
           ]
          }
         }
@@ -10610,18 +10610,18 @@
          "document_object": "debit_note",
          "recipient": "custom",
          "to": [
-          "c***@ficorp.example",
-          "t***@ficorp.example"
+          "c***@hotelmirador.example",
+          "t***@hotelmirador.example"
          ],
          "status": "sent",
          "deliveries": [
           {
-           "to": "c***@ficorp.example",
+           "to": "c***@hotelmirador.example",
            "status": "sent",
            "detail": null
           },
           {
-           "to": "t***@ficorp.example",
+           "to": "t***@hotelmirador.example",
            "status": "sent",
            "detail": null
           }
@@ -16418,8 +16418,8 @@
          "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
-           "contabilidad@ficorp.example",
-           "tesoreria@ficorp.example"
+           "contabilidad@hotelmirador.example",
+           "tesoreria@hotelmirador.example"
           ]
          }
         }
@@ -16442,18 +16442,18 @@
          "document_object": "equivalent_document",
          "recipient": "custom",
          "to": [
-          "c***@ficorp.example",
-          "t***@ficorp.example"
+          "c***@hotelmirador.example",
+          "t***@hotelmirador.example"
          ],
          "status": "sent",
          "deliveries": [
           {
-           "to": "c***@ficorp.example",
+           "to": "c***@hotelmirador.example",
            "status": "sent",
            "detail": null
           },
           {
-           "to": "t***@ficorp.example",
+           "to": "t***@hotelmirador.example",
            "status": "sent",
            "detail": null
           }
@@ -18758,8 +18758,8 @@
          "summary": "A otras direcciones (customers:read)",
          "value": {
           "to": [
-           "contabilidad@ficorp.example",
-           "tesoreria@ficorp.example"
+           "contabilidad@hotelmirador.example",
+           "tesoreria@hotelmirador.example"
           ]
          }
         }
@@ -18782,18 +18782,18 @@
          "document_object": "equivalent_document_adjustment",
          "recipient": "custom",
          "to": [
-          "c***@ficorp.example",
-          "t***@ficorp.example"
+          "c***@hotelmirador.example",
+          "t***@hotelmirador.example"
          ],
          "status": "sent",
          "deliveries": [
           {
-           "to": "c***@ficorp.example",
+           "to": "c***@hotelmirador.example",
            "status": "sent",
            "detail": null
           },
           {
-           "to": "t***@ficorp.example",
+           "to": "t***@hotelmirador.example",
            "status": "sent",
            "detail": null
           }

@@ -6613,8 +6613,8 @@
     "resumen": "A otras direcciones (customers:read)",
     "valor": {
      "to": [
-      "contabilidad@ficorp.example",
-      "tesoreria@ficorp.example"
+      "contabilidad@hotelmirador.example",
+      "tesoreria@hotelmirador.example"
      ]
     }
    }
@@ -6681,8 +6681,8 @@
     "resumen": "A otras direcciones (customers:read)",
     "valor": {
      "to": [
-      "contabilidad@ficorp.example",
-      "tesoreria@ficorp.example"
+      "contabilidad@hotelmirador.example",
+      "tesoreria@hotelmirador.example"
      ]
     }
    }
@@ -6772,8 +6772,8 @@
     "resumen": "A otras direcciones (customers:read)",
     "valor": {
      "to": [
-      "contabilidad@ficorp.example",
-      "tesoreria@ficorp.example"
+      "contabilidad@hotelmirador.example",
+      "tesoreria@hotelmirador.example"
      ]
     }
    }
@@ -6817,8 +6817,8 @@
     "resumen": "A otras direcciones (customers:read)",
     "valor": {
      "to": [
-      "contabilidad@ficorp.example",
-      "tesoreria@ficorp.example"
+      "contabilidad@hotelmirador.example",
+      "tesoreria@hotelmirador.example"
      ]
     }
    }
@@ -6885,8 +6885,8 @@
     "resumen": "A otras direcciones (customers:read)",
     "valor": {
      "to": [
-      "contabilidad@ficorp.example",
-      "tesoreria@ficorp.example"
+      "contabilidad@hotelmirador.example",
+      "tesoreria@hotelmirador.example"
      ]
     }
    }
